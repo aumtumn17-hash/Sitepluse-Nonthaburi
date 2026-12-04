@@ -15,7 +15,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- html2canvas for PNG Certificate Export -->
+  <!-- html2canvas for PNG Report Export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script>
     tailwind.config = {
@@ -57,7 +57,7 @@
     #leafletMap {
       width: 100%;
       height: 100%;
-      min-height: 560px;
+      min-height: 550px;
       z-index: 1;
       border-radius: 0.75rem;
     }
@@ -116,8 +116,8 @@
               Nonthaburi TOD Edition
             </span>
           </div>
-          <p id="ui-subtitle" class="text-xs text-slate-500 mt-0.5">
-            Geospatial Land-Use Zoning, Multimodal Transit, 6Ds TOD Evaluation & 4-Pillar Architectural Site Analysis
+          <p id="ui-subtitle" class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+            An interactive web application for preliminary site analysis, applying the TOD 6Ds framework and architectural site analysis principles.
           </p>
         </div>
       </div>
@@ -136,7 +136,7 @@
         <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span id="ui-access-badge">Data Accessed: Dec 2, 2026</span>
+            <span id="ui-access-badge">Data Last Accessed: December 2, 2026</span>
           </div>
 
           <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 shadow-2xs" role="group" aria-label="Language Switcher">
@@ -174,10 +174,10 @@
     </div>
   </div>
 
-  <!-- Main Workspace Grid (Balanced 12-Col Layout for Desktop & Landscape Tablets) -->
+  <!-- Main Workspace Grid -->
   <main class="max-w-[1720px] w-full mx-auto px-4 sm:px-6 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-    <!-- Left Column: Real Interactive Nonthaburi GIS Map (6 cols on lg, 7 cols on xl) -->
+    <!-- Left Column: Real Interactive Nonthaburi GIS Map -->
     <section class="lg:col-span-6 xl:col-span-7 flex flex-col gap-3.5">
 
       <!-- Project Site Selection & Analysis Trigger Bar -->
@@ -294,32 +294,42 @@
         </div>
 
         <!-- Real Leaflet Map Canvas -->
-        <div class="relative w-full flex-1 min-h-[560px] rounded-xl overflow-hidden border border-slate-200">
+        <div class="relative w-full flex-1 min-h-[550px] rounded-xl overflow-hidden border border-slate-200">
           <div id="leafletMap"></div>
           <div id="boundaryStatusBadge" class="absolute bottom-6 left-2.5 z-[500] bg-white/95 backdrop-blur-xs border border-slate-200 px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-600 shadow-2xs">
             Nonthaburi Provincial Boundary: River & Canal Clipped GIS
           </div>
         </div>
 
+        <!-- Academic Reference & Estimate Disclaimer Banner Directly Below Map -->
+        <div class="mt-2.5 px-3 py-2 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-900 text-[11px] flex items-start gap-2 leading-relaxed">
+          <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          <span id="ui-map-disclaimer">
+            Land-use zoning and environmental figures are reference estimates for academic instruction and do not replace official zoning verification or parcel-level site surveys.
+          </span>
+        </div>
+
         <!-- Graphic Legend Bar -->
-        <div id="ui-map-legend" class="mt-3 pt-2.5 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-600"></div>
+        <div id="ui-map-legend" class="mt-2.5 pt-2.5 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-600"></div>
       </div>
     </section>
 
-    <!-- Right Column: Analytical Dashboard & Comprehensive Recommendations (6 cols on lg, 5 cols on xl) -->
+    <!-- Right Column: Analytical Dashboard & Comprehensive Recommendations -->
     <section class="lg:col-span-6 xl:col-span-5 flex flex-col gap-3.5">
 
-      <!-- Top Summary Banner with ITDP TOD Tier Medal & Geodesic Metrics -->
+      <!-- Top Summary Banner with SitePulse Preliminary TOD Score & Straight-Line Metrics -->
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span id="itdpTierBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+              <span id="prelimTierBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
                 <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
-                <span id="itdpTierText">ITDP Gold Tier (85–100)</span>
+                <span id="prelimTierText">SitePulse Preliminary TOD Score: High (85–100)</span>
               </span>
               <span id="todZoneBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                Core TOD (0–400m)
+                Core TOD Buffer (0–400m)
               </span>
               <span id="zoningPill" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200">
                 Commercial (Red)
@@ -333,22 +343,22 @@
             </p>
           </div>
 
-          <!-- Composite TOD Score Box -->
-          <div class="text-center bg-slate-900 text-white rounded-2xl px-4 py-2.5 shrink-0 shadow-2xs">
-            <div id="ui-tod-index-label" class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">TOD Index</div>
-            <div id="todCompositeScore" class="font-extrabold text-2xl sm:text-3xl text-brand-500 leading-tight font-mono">96</div>
+          <!-- Composite Preliminary TOD Score Box -->
+          <div class="text-center bg-slate-900 text-white rounded-2xl px-3.5 py-2.5 shrink-0 shadow-2xs max-w-[118px]">
+            <div id="ui-tod-index-label" class="text-[10px] leading-tight text-brand-400 font-semibold">SitePulse Preliminary TOD</div>
+            <div id="todCompositeScore" class="font-extrabold text-2xl sm:text-3xl text-white leading-tight font-mono mt-0.5">96</div>
             <div id="ui-tod-pts-label" class="text-[10px] text-slate-400">/ 100 pts</div>
           </div>
         </div>
 
-        <!-- 4 Graphic Metric Cards -->
+        <!-- 4 Graphic Metric Cards (Explicit Straight-Line Distance & Estimated Walking Time) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-3.5 border-t border-slate-100">
           <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/80">
             <div class="flex items-center gap-1 text-[10px] font-semibold uppercase text-purple-700">
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17l-2 4M16 17l2 4"/></svg>
               <span id="ui-metric-rail-lbl" class="truncate">Nearest Rail</span>
             </div>
-            <div id="metricRailDist" class="font-bold text-sm text-slate-900 mt-0.5">56 m (1 min)</div>
+            <div id="metricRailDist" class="font-bold text-xs sm:text-sm text-slate-900 mt-0.5">56 m (~1 min)</div>
             <div id="metricRailName" class="text-[11px] text-slate-600 font-medium truncate">Civic Center Stn.</div>
           </div>
 
@@ -357,7 +367,7 @@
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 10h18M7 17v2M17 17v2"/></svg>
               <span id="ui-metric-bus-lbl" class="truncate">Bus / Feeder</span>
             </div>
-            <div id="metricBusDist" class="font-bold text-sm text-slate-900 mt-0.5">325 m (4 min)</div>
+            <div id="metricBusDist" class="font-bold text-xs sm:text-sm text-slate-900 mt-0.5">325 m (~4 min)</div>
             <div id="metricBusName" class="text-[11px] text-slate-600 truncate">Khae Rai Hub</div>
           </div>
 
@@ -366,7 +376,7 @@
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0M4 16l2-7h12l2 7M9 9V5h6v4"/></svg>
               <span id="ui-metric-pier-lbl" class="truncate">River Pier</span>
             </div>
-            <div id="metricPierDist" class="font-bold text-sm text-slate-900 mt-0.5">3,234 m (40m)</div>
+            <div id="metricPierDist" class="font-bold text-xs sm:text-sm text-slate-900 mt-0.5">3,234 m (~40m)</div>
             <div id="metricPierName" class="text-[11px] text-slate-600 truncate">Nonthaburi Pier</div>
           </div>
 
@@ -375,9 +385,17 @@
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M6 21V8l6-4 6 4v13"/></svg>
               <span id="ui-metric-far-lbl" class="truncate">DPT FAR / OSR</span>
             </div>
-            <div id="metricFarOsr" class="font-bold text-sm text-slate-900 mt-0.5">7.0–8.0 / 4%</div>
+            <div id="metricFarOsr" class="font-bold text-xs sm:text-sm text-slate-900 mt-0.5">7.0–8.0 / 4%</div>
             <div class="text-[11px] text-slate-500 truncate">DPT B.E. 2566</div>
           </div>
+        </div>
+
+        <!-- Straight-Line Distance & Estimated Walking Time Disclosure Note -->
+        <div id="ui-distance-method-note" class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <span>Note: Station, bus, and pier distances are straight-line (Euclidean) measurements; walking minutes are preliminary estimates (not actual pedestrian network routing).</span>
         </div>
       </div>
 
@@ -398,41 +416,40 @@
           </button>
         </div>
 
-        <!-- TAB 1: TOD 6Ds Radar (Generous Padding so Labels Never Clip) + Actionable Recommendations -->
+        <!-- TAB 1: TOD 6Ds Radar + Actionable Recommendations -->
         <div id="tab-panel-tod" class="p-4 sm:p-5 flex-1 flex flex-col gap-4 overflow-y-auto max-h-[690px]">
           <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl p-3.5">
-            <!-- Expanded ViewBox 360x260 prevents any Thai or English label clipping -->
             <div class="w-full sm:w-64 h-48 shrink-0 flex items-center justify-center">
-              <svg id="todRadarSvg" viewBox="0 0 360 260" class="w-full h-full">
+              <svg id="todRadarSvg" viewBox="0 0 380 270" class="w-full h-full">
                 <g stroke="#CBD5E1" stroke-width="0.9" fill="none">
-                  <polygon points="180,114 193.9,122 193.9,138 180,146 166.1,138 166.1,122"/>
-                  <polygon points="180,98 207.7,114 207.7,146 180,162 152.3,146 152.3,114"/>
-                  <polygon points="180,82 221.6,106 221.6,154 180,178 138.4,154 138.4,106"/>
-                  <polygon points="180,66 235.4,98 235.4,162 180,194 124.6,162 124.6,98"/>
-                  <polygon points="180,50 249.3,90 249.3,170 180,210 110.7,170 110.7,90" stroke="#94A3B8" stroke-width="1.2"/>
+                  <polygon points="190,119 203.9,127 203.9,143 190,151 176.1,143 176.1,127"/>
+                  <polygon points="190,103 217.7,119 217.7,151 190,167 162.3,151 162.3,119"/>
+                  <polygon points="190,87 231.6,111 231.6,159 190,183 148.4,159 148.4,111"/>
+                  <polygon points="190,71 245.4,103 245.4,167 190,199 134.6,167 134.6,103"/>
+                  <polygon points="190,55 259.3,95 259.3,175 190,215 120.7,175 120.7,95" stroke="#94A3B8" stroke-width="1.2"/>
                 </g>
                 <g stroke="#E2E8F0" stroke-width="1">
-                  <line x1="180" y1="130" x2="180" y2="50"/>
-                  <line x1="180" y1="130" x2="249.3" y2="90"/>
-                  <line x1="180" y1="130" x2="249.3" y2="170"/>
-                  <line x1="180" y1="130" x2="180" y2="210"/>
-                  <line x1="180" y1="130" x2="110.7" y2="170"/>
-                  <line x1="180" y1="130" x2="110.7" y2="90"/>
+                  <line x1="190" y1="135" x2="190" y2="55"/>
+                  <line x1="190" y1="135" x2="259.3" y2="95"/>
+                  <line x1="190" y1="135" x2="259.3" y2="175"/>
+                  <line x1="190" y1="135" x2="190" y2="215"/>
+                  <line x1="190" y1="135" x2="120.7" y2="175"/>
+                  <line x1="190" y1="135" x2="120.7" y2="95"/>
                 </g>
-                <polygon id="radarDataPoly" class="radar-polygon" points="180,54 244,93 242,167 180,208 113,168 115,92"
+                <polygon id="radarDataPoly" class="radar-polygon" points="190,59 254,98 252,172 190,213 123,173 125,97"
                          fill="#EA580C" fill-opacity="0.26" stroke="#EA580C" stroke-width="2.5"/>
-                <text id="radar-lbl-1" x="180" y="34" text-anchor="middle" fill="#D97706" font-size="11" font-weight="700">1. Density</text>
-                <text id="radar-lbl-2" x="256" y="88" text-anchor="start" fill="#EA580C" font-size="11" font-weight="700">2. Diversity</text>
-                <text id="radar-lbl-3" x="256" y="176" text-anchor="start" fill="#059669" font-size="11" font-weight="700">3. Design</text>
-                <text id="radar-lbl-4" x="180" y="232" text-anchor="middle" fill="#2563EB" font-size="11" font-weight="700">4. Destination</text>
-                <text id="radar-lbl-5" x="104" y="176" text-anchor="end" fill="#7C3AED" font-size="11" font-weight="700">5. Distance</text>
-                <text id="radar-lbl-6" x="104" y="88" text-anchor="end" fill="#0D9488" font-size="11" font-weight="700">6. Demand Mgmt</text>
+                <text id="radar-lbl-1" x="190" y="38" text-anchor="middle" fill="#D97706" font-size="11" font-weight="700">1. Density</text>
+                <text id="radar-lbl-2" x="267" y="93" text-anchor="start" fill="#EA580C" font-size="11" font-weight="700">2. Diversity</text>
+                <text id="radar-lbl-3" x="267" y="181" text-anchor="start" fill="#059669" font-size="11" font-weight="700">3. Design</text>
+                <text id="radar-lbl-4" x="190" y="238" text-anchor="middle" fill="#2563EB" font-size="11" font-weight="700">4. Destination</text>
+                <text id="radar-lbl-5" x="113" y="181" text-anchor="end" fill="#7C3AED" font-size="11" font-weight="700">5. Distance</text>
+                <text id="radar-lbl-6" x="113" y="93" text-anchor="end" fill="#0D9488" font-size="11" font-weight="700">6. Demand Mgmt</text>
               </svg>
             </div>
 
             <div class="flex-1 w-full space-y-2 text-xs">
               <div id="ui-6ds-heading" class="font-bold text-slate-800 border-b border-slate-200 pb-1.5">
-                6Ds of TOD Analytical Breakdown
+                SitePulse Preliminary TOD 6Ds Breakdown
               </div>
 
               <div>
@@ -621,29 +638,29 @@
           <div id="ui-ref-biblio" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"></div>
         </div>
 
-        <!-- Bottom Action Bar for Evaluation & Certificate Export -->
+        <!-- Bottom Action Bar for Evaluation & PNG Site Report Export -->
         <div class="p-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
           <div id="ui-export-hint" class="text-[11px] text-slate-500">
-            Document and export your study site analysis:
+            Evaluate tool & download site analysis report:
           </div>
           <button onclick="openReportModal()" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer shadow-2xs shrink-0">
             <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
             </svg>
-            <span id="ui-export-btn-text">Export Lab Certificate & Evaluate (PNG)</span>
+            <span id="ui-export-btn-text">Download Site Analysis Report (PNG)</span>
           </button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Evaluation & Downloadable Lab Certificate Modal -->
+  <!-- Evaluation & Downloadable Site Analysis Report Modal -->
   <div id="reportModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-xl border border-slate-200">
       <div class="flex items-start justify-between border-b border-slate-100 pb-3">
         <div>
-          <h3 id="ui-modal-title" class="font-bold text-lg text-slate-900">Site Analysis Certificate & Instructional Evaluation</h3>
-          <p id="ui-modal-desc" class="text-xs text-slate-500">Enter your details and complete the 3-item evaluation to download your official PNG report.</p>
+          <h3 id="ui-modal-title" class="font-bold text-lg text-slate-900">Site Analysis Report & Instructional Evaluation</h3>
+          <p id="ui-modal-desc" class="text-xs text-slate-500">Enter your details and optionally rate the 3 evaluation items below to download your PNG summary report.</p>
         </div>
         <button onclick="closeReportModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -653,89 +670,101 @@
       <div class="mt-4 space-y-3 text-xs">
         <div>
           <label id="ui-student-lbl" class="block font-semibold text-slate-700 mb-1">Student / Researcher Full Name & Identification Number</label>
-          <input type="text" id="studentNameInput" placeholder="e.g., Natcha S. (Student ID: 661045012)" oninput="syncCertificatePreview()"
+          <input type="text" id="studentNameInput" placeholder="e.g., Natcha S. (Student ID: 661045012)" oninput="syncReportPreview()"
                  class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-600">
         </div>
 
+        <!-- Unselected Default Likert Evaluation (No pre-filled 5/5/5) -->
         <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
-          <div id="ui-eval-heading" class="font-bold text-slate-800">Instructional Innovation Evaluation (1 = Strongly Disagree, 5 = Strongly Agree)</div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="ui-eval-heading" class="font-bold text-slate-800">Instructional Tool Evaluation (1 = Strongly Disagree, 5 = Strongly Agree)</div>
+            <button type="button" onclick="resetRatings()" id="ui-eval-reset" class="text-[11px] font-semibold text-slate-500 hover:text-brand-600 underline cursor-pointer">Clear Selection</button>
+          </div>
+
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
             <span id="ui-eval-q1" class="text-slate-600">1. Clarifies TOD 6Ds & Nonthaburi transit–land use relationships</span>
             <div class="flex gap-1" id="likert-q1">
-              <button onclick="setRating(1,1)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">1</button>
-              <button onclick="setRating(1,2)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">2</button>
-              <button onclick="setRating(1,3)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">3</button>
-              <button onclick="setRating(1,4)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">4</button>
-              <button onclick="setRating(1,5)" class="px-2.5 py-1 rounded border border-brand-600 bg-brand-600 text-white font-bold">5</button>
+              <button type="button" onclick="setRating(1,1)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">1</button>
+              <button type="button" onclick="setRating(1,2)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">2</button>
+              <button type="button" onclick="setRating(1,3)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">3</button>
+              <button type="button" onclick="setRating(1,4)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">4</button>
+              <button type="button" onclick="setRating(1,5)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">5</button>
             </div>
           </div>
+
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
             <span id="ui-eval-q2" class="text-slate-600">2. Effectively bridges geospatial & environmental data to architectural design</span>
             <div class="flex gap-1" id="likert-q2">
-              <button onclick="setRating(2,1)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">1</button>
-              <button onclick="setRating(2,2)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">2</button>
-              <button onclick="setRating(2,3)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">3</button>
-              <button onclick="setRating(2,4)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">4</button>
-              <button onclick="setRating(2,5)" class="px-2.5 py-1 rounded border border-brand-600 bg-brand-600 text-white font-bold">5</button>
+              <button type="button" onclick="setRating(2,1)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">1</button>
+              <button type="button" onclick="setRating(2,2)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">2</button>
+              <button type="button" onclick="setRating(2,3)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">3</button>
+              <button type="button" onclick="setRating(2,4)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">4</button>
+              <button type="button" onclick="setRating(2,5)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">5</button>
             </div>
           </div>
+
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-            <span id="ui-eval-q3" class="text-slate-600">3. Interactive map & 4-pillar diagrams are intuitive and accurate</span>
+            <span id="ui-eval-q3" class="text-slate-600">3. Interactive map & 4-pillar diagrams are intuitive and clear</span>
             <div class="flex gap-1" id="likert-q3">
-              <button onclick="setRating(3,1)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">1</button>
-              <button onclick="setRating(3,2)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">2</button>
-              <button onclick="setRating(3,3)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">3</button>
-              <button onclick="setRating(3,4)" class="px-2.5 py-1 rounded border border-slate-300 bg-white">4</button>
-              <button onclick="setRating(3,5)" class="px-2.5 py-1 rounded border border-brand-600 bg-brand-600 text-white font-bold">5</button>
+              <button type="button" onclick="setRating(3,1)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">1</button>
+              <button type="button" onclick="setRating(3,2)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">2</button>
+              <button type="button" onclick="setRating(3,3)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">3</button>
+              <button type="button" onclick="setRating(3,4)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">4</button>
+              <button type="button" onclick="setRating(3,5)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer">5</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div id="certificateCaptureArea" class="mt-4 bg-white border-2 border-slate-900 rounded-xl p-5 text-xs space-y-3">
+      <!-- PNG Capture Preview Area (Non-official Preliminary Academic Study Report) -->
+      <div id="reportCaptureArea" class="mt-4 bg-white border-2 border-slate-900 rounded-xl p-5 text-xs space-y-3">
         <div class="flex justify-between items-start border-b border-slate-200 pb-3">
           <div>
-            <div id="certHeaderTitle" class="font-bold text-base text-brand-600">SitePulse : Nonthaburi TOD & Architectural Analysis Report</div>
-            <div id="certHeaderCredit" class="text-[11px] text-slate-600 mt-0.5">
+            <div id="repHeaderTitle" class="font-bold text-base text-brand-600">SitePulse : Preliminary Site & TOD Analysis Report (Nonthaburi)</div>
+            <div id="repHeaderCredit" class="text-[11px] text-slate-600 mt-0.5">
               Developed by <strong>Lecturer Natcha Lohapiriyakul</strong> and <strong>Lecturer Pornchai Lohapiriyakul</strong> (RMUTSB)
             </div>
           </div>
           <div class="text-right text-[10px] text-slate-500">
-            <div id="certAccessDate">Data Accessed: <strong>Dec 2, 2026</strong></div>
-            <div id="certTimestamp"></div>
+            <div id="repAccessDate">Data Last Accessed: <strong>December 2, 2026</strong></div>
+            <div id="repTimestamp"></div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
-          <div><span id="certLblUser" class="text-slate-400">Student/User:</span> <strong id="certStudent" class="text-slate-900">Unspecified</strong></div>
-          <div><span id="certLblSite" class="text-slate-400">Project Site:</span> <strong id="certSiteName" class="text-slate-900">-</strong></div>
-          <div><span id="certLblCoord" class="text-slate-400">Coordinates:</span> <strong id="certCoords" class="text-slate-900 font-mono">-</strong></div>
-          <div><span id="certLblZone" class="text-slate-400">DPT Zoning:</span> <strong id="certZoning" class="text-slate-900">-</strong></div>
-          <div><span id="certLblTod" class="text-slate-400">TOD & ITDP Tier:</span> <strong id="certTodClass" class="text-brand-600">-</strong></div>
-          <div><span id="certLblRail" class="text-slate-400">Nearest Rail:</span> <strong id="certRail" class="text-slate-900">-</strong></div>
-          <div><span id="certLblFeeder" class="text-slate-400">Pier / Bus:</span> <strong id="certFeeder" class="text-slate-900">-</strong></div>
-          <div><span id="certLblPhys" class="text-slate-400">Site Env. Data:</span> <strong id="certPhysData" class="text-slate-900">-</strong></div>
+          <div><span id="repLblUser" class="text-slate-400">Student/User:</span> <strong id="repStudent" class="text-slate-900">Unspecified</strong></div>
+          <div><span id="repLblSite" class="text-slate-400">Project Site:</span> <strong id="repSiteName" class="text-slate-900">-</strong></div>
+          <div><span id="repLblCoord" class="text-slate-400">Coordinates:</span> <strong id="repCoords" class="text-slate-900 font-mono">-</strong></div>
+          <div><span id="repLblZone" class="text-slate-400">DPT Zoning:</span> <strong id="repZoning" class="text-slate-900">-</strong></div>
+          <div><span id="repLblTod" class="text-slate-400">Preliminary TOD Score:</span> <strong id="repTodClass" class="text-brand-600">-</strong></div>
+          <div><span id="repLblRail" class="text-slate-400">Nearest Rail (Straight-Line):</span> <strong id="repRail" class="text-slate-900">-</strong></div>
+          <div><span id="repLblFeeder" class="text-slate-400">Pier / Bus (Straight-Line):</span> <strong id="repFeeder" class="text-slate-900">-</strong></div>
+          <div><span id="repLblPhys" class="text-slate-400">Site Env. Data:</span> <strong id="repPhysData" class="text-slate-900">-</strong></div>
         </div>
 
         <div>
-          <div id="certLbl6Ds" class="font-bold text-slate-800 mb-1">6Ds TOD Metrics Breakdown:</div>
-          <div id="cert6DsSummary" class="text-[11px] text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200"></div>
+          <div id="repLbl6Ds" class="font-bold text-slate-800 mb-1">SitePulse Preliminary TOD 6Ds Metrics Breakdown:</div>
+          <div id="rep6DsSummary" class="text-[11px] text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200"></div>
         </div>
 
         <div>
-          <div id="certLblArch" class="font-bold text-slate-800 mb-1">Architectural Site Synthesis (Lynch, White, Gehl & Ching):</div>
-          <p id="certArchSummary" class="text-[11px] text-slate-600 leading-relaxed"></p>
+          <div id="repLblArch" class="font-bold text-slate-800 mb-1">Architectural Site Synthesis (Lynch, White, Gehl & Ching):</div>
+          <p id="repArchSummary" class="text-[11px] text-slate-600 leading-relaxed"></p>
+        </div>
+
+        <div id="repDisclaimerBox" class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-[10px] text-amber-900 leading-relaxed">
+          Land-use zoning and environmental figures are reference estimates for academic instruction and do not replace official zoning verification or parcel-level site surveys. Distances are straight-line measurements and walking times are preliminary estimates.
         </div>
 
         <div class="pt-2 border-t border-slate-200 flex flex-wrap justify-between items-center text-[10px] text-slate-500 gap-2">
-          <div id="certFooterRefs">Refs: DPT Nonthaburi Plan B.E. 2566, MRTA, SRT, Marine Dept., RTSD/HII, TMD, PCD (Accessed Dec 2, 2026) | ITDP TOD v3.0</div>
-          <div><span id="certLblEval">Tool Evaluation Score:</span> <strong id="certEvalScore" class="text-slate-800">5 / 5 / 5</strong></div>
+          <div id="repFooterRefs">Refs: DPT Nonthaburi Plan B.E. 2566, MRTA, SRT, Marine Dept., RTSD/HII, TMD, PCD (Accessed Dec 2, 2026)</div>
+          <div><span id="repLblEval">Tool Evaluation:</span> <strong id="repEvalScore" class="text-slate-800">Not Yet Evaluated</strong></div>
         </div>
       </div>
 
       <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
-        <button id="ui-download-btn" onclick="downloadCertificatePNG()" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
-          Download Official Certificate (PNG)
+        <button id="ui-download-btn" onclick="downloadSiteReportPNG()" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
+          Download Site Analysis Report (PNG)
         </button>
         <button id="ui-close-btn" onclick="closeReportModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
           Close
@@ -756,12 +785,12 @@
     const I18N = {
       en: {
         editionBadge: 'Nonthaburi TOD Edition',
-        subtitle: 'Geospatial Land-Use Zoning, Multimodal Transit, 6Ds TOD Evaluation & 4-Pillar Architectural Site Analysis',
+        subtitle: 'An interactive web application for preliminary site analysis, applying the TOD 6Ds framework and architectural site analysis principles.',
         devCreditsHTML: `
           <div>Developed by <strong class="text-slate-900 font-semibold">Lecturer Natcha Lohapiriyakul</strong> and <strong class="text-slate-900 font-semibold">Lecturer Pornchai Lohapiriyakul</strong></div>
           <div class="text-slate-400">Department of Architecture, Faculty of Engineering and Architecture, Rajamangala University of Technology Suvarnabhumi (RMUTSB)</div>
         `,
-        accessBadge: 'Data Accessed: Dec 2, 2026',
+        accessBadge: 'Data Last Accessed: December 2, 2026',
         guidePill: 'How to Access Data',
         guideSummary: 'Follow the 4-step workflow to inspect provincial-clipped DPT Zoning, Multimodal Transit, 6Ds TOD Recommendations, and 4-Pillar Architectural Overlays.',
         guideShowTxt: 'Show Step-by-Step Guide',
@@ -773,15 +802,15 @@
           </div>
           <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-2.5">
             <div class="font-bold text-brand-400">2. Select Study Site & View All 6Ds Recommendations</div>
-            <p class="text-slate-300 mt-1">Click any parcel on the map and press <strong>Analyze Project Site</strong>. Inspect 400m/800m walk rings, 6Ds Radar, and tailored recommendations for <strong>all 6 dimensions</strong> in Tab 1.</p>
+            <p class="text-slate-300 mt-1">Click any parcel on the map and press <strong>Analyze Project Site</strong>. Inspect 400m/800m straight-line buffers, 6Ds Radar, and recommendations for <strong>all 6 dimensions</strong> in Tab 1.</p>
           </div>
           <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-2.5">
             <div class="font-bold text-brand-400">3. 4-Pillar Arch. Graphics & Env. Data</div>
             <p class="text-slate-300 mt-1">Open <strong>Tab 2 (Arch. 4 Pillars)</strong> to overlay North Compass, Solar Arc, West Heat Wedge, Monsoon Winds, Sightlines & Circulation + <strong>MSL Elevation, Temp & PM2.5</strong>.</p>
           </div>
           <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-2.5">
-            <div class="font-bold text-brand-400">4. Official Retrieval, Export & Certificate</div>
-            <p class="text-slate-300 mt-1">Use the dark Export bar to download <strong>A4 PDF, .CSV, or .GeoJSON</strong>, open <strong>Tab 3</strong> for source protocols (Dec 2, 2026), or download the PNG certificate.</p>
+            <div class="font-bold text-brand-400">4. Official Retrieval, Export & PNG Report</div>
+            <p class="text-slate-300 mt-1">Use the dark Export bar to download <strong>A4 PDF, .CSV, or .GeoJSON</strong>, open <strong>Tab 3</strong> for source protocols (Dec 2, 2026), or download the PNG site report.</p>
           </div>
         `,
         selectLabel: 'Step 1: Select Benchmark Case Study or Click Any Parcel on Nonthaburi Map',
@@ -794,6 +823,8 @@
         layerBuffers: '400m / 800m',
         modeTodTxt: 'Mode: Urban & TOD Context',
         modeArchTxt: 'Mode: 4-Pillar Arch. Site Diagram',
+        mapDisclaimer: 'Land-use zoning and environmental figures are reference estimates for academic instruction and do not replace official zoning verification or parcel-level site surveys.',
+        distanceMethodNote: 'Note: Station, bus, and pier distances are straight-line (Euclidean) measurements; walking minutes are preliminary estimates (not actual pedestrian network routing).',
         todLegendHTML: `
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-red-500/70 inline-block shrink-0"></span> Commercial (Red)</div>
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#854D27]/70 inline-block shrink-0"></span> High-Dens. Res. (Brown)</div>
@@ -814,7 +845,7 @@
           <div class="flex items-center gap-1.5"><span class="w-3.5 h-1 bg-red-600 inline-block shrink-0"></span> Ching: Vehicular / Service</div>
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border-2 border-slate-900 inline-block shrink-0"></span> North Compass & Datum</div>
         `,
-        todIndexLabel: 'TOD Index',
+        todIndexLabel: 'SitePulse Preliminary TOD',
         todPtsLabel: '/ 100 pts',
         metricRailLbl: 'Nearest Rail',
         metricBusLbl: 'Bus / Feeder',
@@ -824,7 +855,7 @@
         tab2: '2. Arch. 4 Pillars',
         tab3: '3. Data & Citations',
         radarLabels: ['1. Density', '2. Diversity', '3. Design', '4. Destination', '5. Distance', '6. Demand Mgmt'],
-        heading6Ds: '6Ds of TOD Analytical Breakdown',
+        heading6Ds: 'SitePulse Preliminary TOD 6Ds Breakdown',
         dNames: [
           '1. Density (FAR & Intensity)',
           '2. Diversity (Mixed-Use)',
@@ -833,7 +864,7 @@
           '5. Distance to Transit',
           '6. Demand Management'
         ],
-        methodNoteHTML: `<strong>Academic Note:</strong> 6Ds colors follow a <em>Conceptual Grouping Visualization Scheme</em> (Physical Form: Amber/Orange; Pedestrian Realm: Emerald; Transit Network: Blue/Purple; Mobility Policy: Teal) rather than statutory zoning codes. ITDP TOD Standard v3.0 tiers (Gold 85–100 / Silver 70–84 / Bronze 55–69) serve as an international analytical benchmark alongside Thai DPT Comprehensive Plan B.E. 2566 & OTP 400m/800m guidelines.`,
+        methodNoteHTML: `<strong>Academic Note:</strong> 6Ds colors follow a <em>Conceptual Grouping Visualization Scheme</em> (Physical Form: Amber/Orange; Pedestrian Realm: Emerald; Transit Network: Blue/Purple; Mobility Policy: Teal) rather than statutory zoning codes. The <strong>SitePulse Preliminary TOD Score</strong> adapts the 6Ds theoretical framework (Cervero & Kockelman, 1997; Ewing & Cervero, 2010; ITDP, 2017) alongside Thai DPT Comprehensive Plan B.E. 2566 & OTP 400m/800m guidelines for instructional purposes.`,
         todRecTitle: 'Actionable TOD Recommendations (All 6 Dimensions):',
         archFilterLbl: 'Interactive Map Diagram Filter (Active on Map):',
         filterAll: 'All 4 Pillars',
@@ -896,32 +927,35 @@
             <li>Ching, F. D. K. (2014). <em>Architecture: Form, Space, and Order</em> (4th ed.). John Wiley & Sons.</li>
           </ol>
         `,
-        exportHint: 'Document and export your study site analysis:',
-        exportBtn: 'Export Lab Certificate & Evaluate (PNG)',
-        modalTitle: 'Site Analysis Certificate & Instructional Evaluation',
-        modalDesc: 'Enter your details and complete the 3-item evaluation to download your official PNG report.',
+        exportHint: 'Evaluate tool & download site analysis report:',
+        exportBtn: 'Download Site Analysis Report (PNG)',
+        modalTitle: 'Site Analysis Report & Instructional Evaluation',
+        modalDesc: 'Enter your details and optionally rate the 3 evaluation items below to download your PNG summary report.',
         studentLbl: 'Student / Researcher Full Name & Identification Number',
         studentPlaceholder: 'e.g., Natcha S. (Student ID: 661045012)',
-        evalHeading: 'Instructional Innovation Evaluation (1 = Strongly Disagree, 5 = Strongly Agree)',
+        evalHeading: 'Instructional Tool Evaluation (1 = Strongly Disagree, 5 = Strongly Agree)',
+        evalReset: 'Clear Selection',
         evalQ1: '1. Clarifies TOD 6Ds & Nonthaburi transit–land use relationships',
         evalQ2: '2. Effectively bridges geospatial & environmental data to architectural design',
-        evalQ3: '3. Interactive map & 4-pillar diagrams are intuitive and accurate',
-        certHeaderTitle: 'SitePulse : Nonthaburi TOD & Architectural Analysis Report',
-        certHeaderCredit: 'Developed by <strong>Lecturer Natcha Lohapiriyakul</strong> and <strong>Lecturer Pornchai Lohapiriyakul</strong> (RMUTSB)',
-        certAccessDate: 'Data Accessed: <strong>Dec 2, 2026</strong>',
-        certLblUser: 'Student/User:',
-        certLblSite: 'Project Site:',
-        certLblCoord: 'Coordinates:',
-        certLblZone: 'DPT Zoning:',
-        certLblTod: 'TOD & ITDP Tier:',
-        certLblRail: 'Nearest Rail:',
-        certLblFeeder: 'Pier / Bus:',
-        certLblPhys: 'Site Env. Data:',
-        certLbl6Ds: '6Ds TOD Metrics Breakdown:',
-        certLblArch: 'Architectural Site Synthesis (Lynch, White, Gehl & Ching):',
-        certFooterRefs: 'Refs: DPT Nonthaburi Plan B.E. 2566, MRTA, SRT, Marine Dept., RTSD/HII, TMD, PCD (Accessed Dec 2, 2026) | ITDP TOD v3.0',
-        certLblEval: 'Tool Evaluation Score:',
-        downloadBtn: 'Download Official Certificate (PNG)',
+        evalQ3: '3. Interactive map & 4-pillar diagrams are intuitive and clear',
+        repHeaderTitle: 'SitePulse : Preliminary Site & TOD Analysis Report (Nonthaburi)',
+        repHeaderCredit: 'Developed by <strong>Lecturer Natcha Lohapiriyakul</strong> and <strong>Lecturer Pornchai Lohapiriyakul</strong> (RMUTSB)',
+        repAccessDate: 'Data Last Accessed: <strong>December 2, 2026</strong>',
+        repLblUser: 'Student/User:',
+        repLblSite: 'Project Site:',
+        repLblCoord: 'Coordinates:',
+        repLblZone: 'DPT Zoning:',
+        repLblTod: 'Preliminary TOD Score:',
+        repLblRail: 'Nearest Rail (Straight-Line):',
+        repLblFeeder: 'Pier / Bus (Straight-Line):',
+        repLblPhys: 'Site Env. Data:',
+        repLbl6Ds: 'SitePulse Preliminary TOD 6Ds Metrics Breakdown:',
+        repLblArch: 'Architectural Site Synthesis (Lynch, White, Gehl & Ching):',
+        repDisclaimerBox: 'Land-use zoning and environmental figures are reference estimates for academic instruction and do not replace official zoning verification or parcel-level site surveys. Distances are straight-line measurements and walking times are preliminary estimates.',
+        repFooterRefs: 'Refs: DPT Nonthaburi Plan B.E. 2566, MRTA, SRT, Marine Dept., RTSD/HII, TMD, PCD (Accessed Dec 2, 2026)',
+        repLblEval: 'Tool Evaluation:',
+        evalNotRated: 'Not Yet Evaluated',
+        downloadBtn: 'Download Site Analysis Report (PNG)',
         closeBtn: 'Close',
         unspecifiedUser: 'Unspecified Student / Researcher',
         minUnit: 'min',
@@ -941,15 +975,15 @@
         boundaryBadgeFallback: 'Nonthaburi Provincial Boundary: River & Canal Clipped GIS'
       },
       th: {
-        editionBadge: 'ฉบับวิเคราะห์ TOD จังหวัดนนทบุรี',
-        subtitle: 'ระบบวิเคราะห์ผังสีการใช้ประโยชน์ที่ดิน โครงข่ายขนส่งมวลชน ทฤษฎี TOD 6Ds และการวิเคราะห์พื้นที่ทางสถาปัตยกรรม 4 เสาหลัก',
+        editionBadge: 'ฉบับพื้นที่จังหวัดนนทบุรี',
+        subtitle: 'เว็บแอปพลิเคชันเพื่อฝึกวิเคราะห์ที่ตั้งโครงการเบื้องต้น โดยประยุกต์ใช้กรอบแนวคิด TOD 6Ds และหลักเกณฑ์การวิเคราะห์พื้นที่ทางสถาปัตยกรรม',
         devCreditsHTML: `
           <div>พัฒนาโดย <strong class="text-slate-900 font-semibold">อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong class="text-slate-900 font-semibold">อาจารย์พรชัย โลหะพิริยกุล</strong></div>
           <div class="text-slate-400">สาขาวิชาสถาปัตยกรรม คณะวิศวกรรมศาสตร์และสถาปัตยกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ (มทร.สุวรรณภูมิ)</div>
         `,
-        accessBadge: 'เข้าถึงข้อมูลล่าสุด: 2 ธ.ค. 2569',
+        accessBadge: 'เข้าถึงข้อมูลล่าสุด: 2 ธันวาคม 2569',
         guidePill: 'วิธีเข้าถึงข้อมูลแต่ละชุด',
-        guideSummary: 'ทำตามขั้นตอน 4 ขั้นเพื่อดูผังสีที่ตัดตามขอบเขตจริงของจังหวัดนนทบุรีและแนวแม่น้ำ โครงข่ายขนส่ง ข้อเสนอแนะ TOD 6 มิติ และแผนภาพสถาปัตย์ 4 เสาหลัก',
+        guideSummary: 'ทำตามขั้นตอน 4 ขั้นเพื่อฝึกวิเคราะห์ผังสีที่ตัดตามขอบเขตจริงของจังหวัดนนทบุรี โครงข่ายขนส่ง ข้อเสนอแนะ TOD 6 มิติ และแผนภาพสถาปัตย์ 4 เสาหลัก',
         guideShowTxt: 'ดูคู่มือทีละขั้นตอน',
         guideHideTxt: 'ซ่อนคู่มือ',
         guideCardsHTML: `
@@ -959,14 +993,14 @@
           </div>
           <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-2.5">
             <div class="font-bold text-brand-400">2. เลือกที่ตั้งโครงการ & ดูข้อเสนอแนะ TOD 6 มิติ</div>
-            <p class="text-slate-300 mt-1">คลิกเลือกแปลงที่ดินบนแผนที่นนทบุรี แล้วกดปุ่ม <strong>วิเคราะห์พื้นที่ศึกษา</strong> เพื่อดูรัศมีเดิน 400ม./800ม. กราฟ 6Ds และ <strong>ข้อเสนอแนะเชิงปฏิบัติการครบทั้ง 6 ด้าน</strong> ในแท็บ 1</p>
+            <p class="text-slate-300 mt-1">คลิกเลือกแปลงที่ดินบนแผนที่นนทบุรี แล้วกดปุ่ม <strong>วิเคราะห์พื้นที่ศึกษา</strong> เพื่อดูรัศมีเส้นตรง 400ม./800ม. คะแนน TOD เบื้องต้น และ <strong>ข้อเสนอแนะครบทั้ง 6 ด้าน</strong> ในแท็บ 1</p>
           </div>
           <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-2.5">
             <div class="font-bold text-brand-400">3. แผนภาพสถาปัตย์ 4 เสาหลัก & ข้อมูลกายภาพ</div>
             <p class="text-slate-300 mt-1">กดเข้า <strong>แท็บ 2 (สถาปัตย์ 4 เสาหลัก)</strong> แผนที่จะซูมเข้าพื้นที่ศึกษาพร้อมแสดงเข็มทิศ แนวแดด ลมมรสุม กันชนฝุ่น แกนสายตา การสัญจร และ <strong>ระดับดิน +ม.รทก. อุณหภูมิ ค่าฝุ่น PM2.5</strong></p>
           </div>
           <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-2.5">
-            <div class="font-bold text-brand-400">4. ส่งออกข้อมูล & ดึงข้อมูลต้นฉบับ</div>
+            <div class="font-bold text-brand-400">4. ส่งออกข้อมูล & ดาวน์โหลดรายงาน PNG</div>
             <p class="text-slate-300 mt-1">กดแถบสีเข้มเหนือแผนที่เพื่อส่งออก <strong>รายงาน A4 PDF, .CSV, .GeoJSON</strong> หรือดูวิธีสืบค้นข้อมูลหน่วยงานรัฐ (ณ 2 ธ.ค. 2569) ในแท็บ 3</p>
           </div>
         `,
@@ -980,6 +1014,8 @@
         layerBuffers: 'รัศมี 400ม./800ม.',
         modeTodTxt: 'โหมดแผนที่: บริบทเมืองและ TOD',
         modeArchTxt: 'โหมดแผนที่: แผนภาพสถาปัตย์ 4 เสาหลัก',
+        mapDisclaimer: 'ข้อมูลผังเมืองและค่าสภาพแวดล้อมเป็นข้อมูลอ้างอิงและค่าประมาณเพื่อการเรียนการสอน ไม่ใช้แทนการตรวจสอบผังเมืองหรือการสำรวจรายแปลง',
+        distanceMethodNote: 'หมายเหตุ: ระยะทางไปยังสถานีรถไฟฟ้า ท่าเรือ และป้ายรถโดยสารที่แสดงเป็น "ระยะเส้นตรง (Straight-Line Distance)" และเวลาเดินเท้าเป็น "ค่าประมาณการ" ไม่ใช่เวลาจากโครงข่ายเส้นทางเดินเท้าจริง',
         todLegendHTML: `
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-red-500/70 inline-block shrink-0"></span> พาณิชยกรรม (สีแดง)</div>
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#854D27]/70 inline-block shrink-0"></span> อยู่อาศัยหนาแน่นมาก (น้ำตาล)</div>
@@ -1000,17 +1036,17 @@
           <div class="flex items-center gap-1.5"><span class="w-3.5 h-1 bg-red-600 inline-block shrink-0"></span> Ching: ทางเข้า-ออกรถยนต์/บริการ</div>
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border-2 border-slate-900 inline-block shrink-0"></span> เข็มทิศเหนือ & ระดับดิน (+รทก.)</div>
         `,
-        todIndexLabel: 'ดัชนี TOD',
+        todIndexLabel: 'คะแนน TOD เบื้องต้น',
         todPtsLabel: '/ 100 คะแนน',
-        metricRailLbl: 'รถไฟฟ้าใกล้สุด',
-        metricBusLbl: 'รถเมล์ / ฟีดเดอร์',
-        metricPierLbl: 'ท่าเรือด่วนฯ',
+        metricRailLbl: 'รถไฟฟ้า (เส้นตรง)',
+        metricBusLbl: 'รถเมล์ (เส้นตรง)',
+        metricPierLbl: 'ท่าเรือ (เส้นตรง)',
         metricFarLbl: 'ค่า FAR / OSR',
         tab1: '1. TOD 6Ds & ข้อเสนอแนะ',
         tab2: '2. สถาปัตย์ 4 เสาหลัก',
         tab3: '3. อ้างอิง & วิธีเข้าถึง',
         radarLabels: ['1. ความหนาแน่น', '2. ความหลากหลาย', '3. การออกแบบ', '4. เข้าถึงจุดหมาย', '5. ระยะห่างสถานี', '6. จัดการจอดรถ'],
-        heading6Ds: 'คะแนนประเมินศักยภาพ TOD 6 มิติ (6Ds of TOD)',
+        heading6Ds: 'คะแนน TOD เบื้องต้นของ SitePulse รายด้าน (6Ds)',
         dNames: [
           '1. ความหนาแน่น (Density / FAR)',
           '2. ความหลากหลายกิจกรรม (Diversity)',
@@ -1019,7 +1055,7 @@
           '5. ระยะห่างจากสถานี (Distance)',
           '6. การจัดการการเดินทาง (Demand Mgmt)'
         ],
-        methodNoteHTML: `<strong>หมายเหตุทางวิชาการ:</strong> ชุดสีของ 6Ds เป็น <em>ระบบสัญลักษณ์สีเชิงวิเคราะห์ตามกลุ่มแนวคิด</em> (กายภาพอาคาร: เหลืองอำพัน/ส้ม; การเดินเท้า: เขียวมรกต; โครงข่ายขนส่ง: น้ำเงิน/ม่วง; นโยบายจอดรถ: เขียวอมฟ้า) ไม่ใช่รหัสสีบังคับตามกฎหมายผังเมือง ส่วนเกณฑ์เหรียญ ITDP TOD Standard v3.0 (Gold 85–100 / Silver 70–84 / Bronze 55–69) นำมาใช้เป็นกรอบประเมินทางวิชาการควบคู่กับผังเมืองรวม จ.นนทบุรี พ.ศ. 2566 และเกณฑ์รัศมี 400ม./800ม. ของ สนข.`,
+        methodNoteHTML: `<strong>หมายเหตุทางวิชาการ:</strong> ชุดสีของ 6Ds เป็น <em>ระบบสัญลักษณ์สีเชิงวิเคราะห์ตามกลุ่มแนวคิด</em> (กายภาพอาคาร: เหลืองอำพัน/ส้ม; การเดินเท้า: เขียวมรกต; โครงข่ายขนส่ง: น้ำเงิน/ม่วง; นโยบายจอดรถ: เขียวอมฟ้า) ไม่ใช่รหัสสีบังคับตามกฎหมายผังเมือง ส่วน <strong>คะแนน TOD เบื้องต้นของ SitePulse</strong> เป็นเกณฑ์ประเมินเชิงวิชาการที่ประยุกต์จากกรอบทฤษฎี 6Ds (Cervero & Kockelman, 1997; Ewing & Cervero, 2010; ITDP, 2017) ร่วมกับผังเมืองรวม จ.นนทบุรี พ.ศ. 2566 และเกณฑ์รัศมี 400ม./800ม. ของ สนข.`,
         todRecTitle: 'ข้อเสนอแนะเชิงปฏิบัติการตามทฤษฎี TOD ครบทั้ง 6 ด้าน:',
         archFilterLbl: 'ตัวกรองแผนภาพวิเคราะห์บนแผนที่ (แสดงผลทันทีบนแผนที่):',
         filterAll: 'แสดงครบ 4 เสาหลัก',
@@ -1082,32 +1118,35 @@
             <li>Ching, F. D. K. (2014). <em>Architecture: Form, Space, and Order</em> (4th ed.). John Wiley & Sons.</li>
           </ol>
         `,
-        exportHint: 'บันทึกผลวิเคราะห์และประเมินประสิทธิภาพสื่อ:',
-        exportBtn: 'ดาวน์โหลดใบสรุปผล & ประเมินสื่อ (PNG)',
-        modalTitle: 'ใบรับรองผลการวิเคราะห์พื้นที่ศึกษา & แบบประเมินนวัตกรรมการสอน',
-        modalDesc: 'กรอกชื่อ-รหัสนักศึกษา และประเมินความพึงพอใจ 3 ข้อ เพื่อดาวน์โหลดใบสรุปผลไฟล์ PNG ประกอบการศึกษา',
+        exportHint: 'ประเมินสื่อและดาวน์โหลดรายงานวิเคราะห์ที่ตั้ง:',
+        exportBtn: 'ดาวน์โหลดรายงานวิเคราะห์ที่ตั้ง (PNG)',
+        modalTitle: 'รายงานวิเคราะห์ที่ตั้งเบื้องต้น & แบบประเมินสื่อการเรียนรู้',
+        modalDesc: 'กรอกชื่อ-รหัสนักศึกษา และเลือกประเมินความพึงพอใจ 3 ข้อ (ไม่บังคับ) เพื่อดาวน์โหลดรายงานวิเคราะห์ที่ตั้งไฟล์ PNG',
         studentLbl: 'ชื่อ-นามสกุล ผู้ปฏิบัติการ / รหัสนักศึกษา',
         studentPlaceholder: 'เช่น นางสาวณัชชา สถาปัตย์ (รหัส 661045012)',
         evalHeading: 'แบบประเมินประสิทธิภาพสื่อการเรียนรู้ (1 = น้อยที่สุด, 5 = มากที่สุด)',
+        evalReset: 'ล้างค่าการประเมิน',
         evalQ1: '1. ช่วยให้เข้าใจความสัมพันธ์ระหว่างหลักการ TOD 6Ds กับผังเมืองนนทบุรีได้ชัดเจน',
         evalQ2: '2. เชื่อมโยงข้อมูลภูมิสารสนเทศและข้อมูลสิ่งแวดล้อมสู่การออกแบบสถาปัตยกรรมได้จริง',
-        evalQ3: '3. แผนที่โต้ตอบและแผนภาพ 4 เสาหลักใช้งานง่าย แสดงผลแม่นยำ',
-        certHeaderTitle: 'SitePulse : รายงานผลวิเคราะห์ TOD และบริบทพื้นที่ทางสถาปัตยกรรม จ.นนทบุรี',
-        certHeaderCredit: 'พัฒนาโดย <strong>อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong>อาจารย์พรชัย โลหะพิริยกุล</strong> (มทร.สุวรรณภูมิ)',
-        certAccessDate: 'เข้าถึงข้อมูลล่าสุด: <strong>2 ธ.ค. 2569</strong>',
-        certLblUser: 'ผู้ปฏิบัติการ:',
-        certLblSite: 'ที่ตั้งโครงการ:',
-        certLblCoord: 'พิกัดภูมิศาสตร์:',
-        certLblZone: 'ผังสีกรมฯ:',
-        certLblTod: 'ระดับ TOD & ITDP:',
-        certLblRail: 'สถานีรถไฟฟ้าใกล้สุด:',
-        certLblFeeder: 'ท่าเรือ / รถเมล์ใกล้สุด:',
-        certLblPhys: 'ข้อมูลกายภาพพื้นที่:',
-        certLbl6Ds: 'สรุปคะแนนประเมินตามทฤษฎี TOD 6 มิติ (6Ds):',
-        certLblArch: 'บทสังเคราะห์การออกแบบสถาปัตยกรรม (Lynch, White, Gehl & Ching):',
-        certFooterRefs: 'อ้างอิง: ผังเมืองรวม จ.นนทบุรี พ.ศ. 2566, รฟม., รฟท., กรมเจ้าท่า, กรมแผนที่ทหาร/สสน., กรมอุตุฯ, กรมควบคุมมลพิษ (เข้าถึง 2 ธ.ค. 2569) | ITDP TOD v3.0',
-        certLblEval: 'ผลประเมินสื่อ:',
-        downloadBtn: 'ดาวน์โหลดใบสรุปผลอย่างเป็นทางการ (PNG)',
+        evalQ3: '3. แผนที่โต้ตอบและแผนภาพ 4 เสาหลักใช้งานง่าย เข้าใจชัดเจน',
+        repHeaderTitle: 'SitePulse : รายงานวิเคราะห์ที่ตั้งโครงการและศักยภาพ TOD เบื้องต้น (จ.นนทบุรี)',
+        repHeaderCredit: 'พัฒนาโดย <strong>อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong>อาจารย์พรชัย โลหะพิริยกุล</strong> (มทร.สุวรรณภูมิ)',
+        repAccessDate: 'เข้าถึงข้อมูลล่าสุด: <strong>2 ธันวาคม 2569</strong>',
+        repLblUser: 'ผู้ปฏิบัติการ:',
+        repLblSite: 'ที่ตั้งโครงการ:',
+        repLblCoord: 'พิกัดภูมิศาสตร์:',
+        repLblZone: 'ผังสีกรมฯ:',
+        repLblTod: 'คะแนน TOD เบื้องต้น:',
+        repLblRail: 'รถไฟฟ้าใกล้สุด (เส้นตรง):',
+        repLblFeeder: 'ท่าเรือ / รถเมล์ (เส้นตรง):',
+        repLblPhys: 'ข้อมูลกายภาพพื้นที่:',
+        repLbl6Ds: 'สรุปคะแนน TOD เบื้องต้นของ SitePulse รายด้าน (6Ds):',
+        repLblArch: 'บทสังเคราะห์การออกแบบสถาปัตยกรรม (Lynch, White, Gehl & Ching):',
+        repDisclaimerBox: 'ข้อมูลผังเมืองและค่าสภาพแวดล้อมเป็นข้อมูลอ้างอิงและค่าประมาณเพื่อการเรียนการสอน ไม่ใช้แทนการตรวจสอบผังเมืองหรือการสำรวจรายแปลง ทั้งนี้ ระยะทางที่แสดงเป็นระยะเส้นตรง และเวลาเดินเท้าเป็นค่าประมาณการเบื้องต้น',
+        repFooterRefs: 'อ้างอิง: ผังเมืองรวม จ.นนทบุรี พ.ศ. 2566, รฟม., รฟท., กรมเจ้าท่า, กรมแผนที่ทหาร/สสน., กรมอุตุฯ, กรมควบคุมมลพิษ (เข้าถึง 2 ธ.ค. 2569)',
+        repLblEval: 'ผลประเมินสื่อ:',
+        evalNotRated: 'ยังไม่ได้ระบุคะแนนประเมิน',
+        downloadBtn: 'ดาวน์โหลดรายงานวิเคราะห์ที่ตั้ง (PNG)',
         closeBtn: 'ปิดหน้าต่าง',
         unspecifiedUser: 'ไม่ระบุชื่อผู้ปฏิบัติการ',
         minUnit: 'นาที',
@@ -1182,7 +1221,6 @@
       }
     };
 
-    // High-resolution Nonthaburi Province administrative polygon tracing Khlong Phra Udom, Khlong Bang Phai, Khlong Maha Sawat, Khlong Bang Kruai, and Khlong Prapa
     const NONTHABURI_FALLBACK_BOUNDARY_LNG_LAT = [[
       [100.2645, 14.0410], [100.3120, 14.0485], [100.3580, 14.0430], [100.3980, 14.0220],
       [100.4360, 13.9980], [100.4680, 13.9680], [100.4890, 13.9540], [100.5060, 13.9490],
@@ -1465,7 +1503,8 @@
     let zoningGeoJsonLayers = [];
     let currentSiteKey = 'khaerai';
     let currentSite = { ...BENCHMARK_SITES.khaerai, isCustom: false };
-    let ratings = { 1: 5, 2: 5, 3: 5 };
+    // Evaluation starts unselected (null) — NO default 5/5/5
+    let ratings = { 1: null, 2: null, 3: null };
     let latestResults = {};
 
     function haversineMeters(lat1, lon1, lat2, lon2) {
@@ -1673,7 +1712,6 @@
       feederLayerGroup.clearLayers();
       zoningGeoJsonLayers = [];
 
-      // Subtle provincial boundary outline (dashed, non-rectangular)
       L.geoJSON(nonthaburiClipFeature, {
         style: {
           color: '#475569',
@@ -1684,7 +1722,6 @@
         interactive: false
       }).addTo(zoningLayerGroup);
 
-      // Provincial-Clipped DPT Land-Use Zoning GeoJSON layers (Zero rectangular borders)
       clippedZoningFeatures.forEach(z => {
         const label = currentLang === 'en' ? z.typeEn : z.typeTh;
         const geoLayer = L.geoJSON(z.geojson, {
@@ -1697,7 +1734,7 @@
           <div style="font-family:'IBM Plex Sans Thai',Inter,sans-serif;font-size:12px;">
             <strong>${label}</strong><br>
             Max FAR: <b>${z.far}</b> | Min OSR: <b>${z.osr}</b><br>
-            <span style="color:#64748B;font-size:10px;">DPT Nonthaburi Plan B.E. 2566 (Accessed Dec 2, 2026)</span>
+            <span style="color:#64748B;font-size:10px;">Reference estimate based on DPT Nonthaburi Plan B.E. 2566 (Accessed Dec 2, 2026)</span>
           </div>
         `);
         geoLayer.addTo(zoningLayerGroup);
@@ -2028,6 +2065,7 @@
       const zoning = detectZoningAt(lat, lng);
       const phys = computeNonthaburiPhysicalMetrics(lat, lng, nearestRail.meters, zoning.id);
 
+      // Existing 6Ds calculation formulas preserved identically
       const d5_distance = Math.max(18, Math.min(99, Math.round(100 - (nearestRail.meters / 28))));
       const d4_destination = Math.max(25, Math.min(98, Math.round(100 - (Math.min(nearestRail.meters, nearestBus.meters * 1.4, nearestPier.meters * 0.85) / 26))));
       const d1_density = Math.max(30, Math.min(98, Math.round(zoning.d1Base * 0.72 + d5_distance * 0.28)));
@@ -2039,29 +2077,38 @@
 
       let todClass = '';
       if (nearestRail.meters <= 400) {
-        todClass = currentLang === 'en' ? 'Core TOD (0–400m)' : 'เขต TOD ชั้นใน (0–400 ม.)';
+        todClass = currentLang === 'en' ? 'Core TOD Buffer (0–400m)' : 'รัศมี TOD ชั้นใน (0–400 ม.)';
       } else if (nearestRail.meters <= 800) {
-        todClass = currentLang === 'en' ? 'Secondary TOD (400–800m)' : 'เขต TOD ชั้นรอง (400–800 ม.)';
+        todClass = currentLang === 'en' ? 'Secondary TOD Buffer (400–800m)' : 'รัศมี TOD ชั้นรอง (400–800 ม.)';
       } else {
         todClass = currentLang === 'en' ? 'Feeder / Car-Reliant (>800m)' : 'พื้นที่เชื่อมต่อระบบฟีดเดอร์ (>800 ม.)';
       }
 
-      const itdpBadgeEl = document.getElementById('itdpTierBadge');
-      let itdpLabel = '';
+      // Updated Badge Label: "SitePulse Preliminary TOD Score" / "คะแนน TOD เบื้องต้นของ SitePulse"
+      const prelimBadgeEl = document.getElementById('prelimTierBadge');
+      let prelimLabel = '';
       if (compositeScore >= 85) {
-        itdpLabel = currentLang === 'en' ? 'ITDP Gold Tier (85–100)' : 'ระดับเหรียญทอง ITDP Gold (85–100)';
-        itdpBadgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300';
+        prelimLabel = currentLang === 'en'
+          ? 'SitePulse Preliminary TOD Score: High (85–100)'
+          : 'คะแนน TOD เบื้องต้นของ SitePulse: ระดับสูง (85–100)';
+        prelimBadgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300';
       } else if (compositeScore >= 70) {
-        itdpLabel = currentLang === 'en' ? 'ITDP Silver Tier (70–84)' : 'ระดับเหรียญเงิน ITDP Silver (70–84)';
-        itdpBadgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-800 border border-slate-300';
+        prelimLabel = currentLang === 'en'
+          ? 'SitePulse Preliminary TOD Score: Moderate–High (70–84)'
+          : 'คะแนน TOD เบื้องต้นของ SitePulse: ค่อนข้างสูง (70–84)';
+        prelimBadgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-800 border border-slate-300';
       } else if (compositeScore >= 55) {
-        itdpLabel = currentLang === 'en' ? 'ITDP Bronze Tier (55–69)' : 'ระดับเหรียญทองแดง ITDP Bronze (55–69)';
-        itdpBadgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-100 text-orange-900 border border-orange-300';
+        prelimLabel = currentLang === 'en'
+          ? 'SitePulse Preliminary TOD Score: Moderate (55–69)'
+          : 'คะแนน TOD เบื้องต้นของ SitePulse: ปานกลาง (55–69)';
+        prelimBadgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-100 text-orange-900 border border-orange-300';
       } else {
-        itdpLabel = currentLang === 'en' ? 'Below ITDP Standard (<55)' : 'ต่ำกว่าเกณฑ์มาตรฐาน ITDP (<55)';
-        itdpBadgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300';
+        prelimLabel = currentLang === 'en'
+          ? 'SitePulse Preliminary TOD Score: Low (<55)'
+          : 'คะแนน TOD เบื้องต้นของ SitePulse: ต่ำ (<55)';
+        prelimBadgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300';
       }
-      document.getElementById('itdpTierText').innerText = itdpLabel;
+      document.getElementById('prelimTierText').innerText = prelimLabel;
 
       const siteName = currentLang === 'en' ? currentSite.nameEn : currentSite.nameTh;
       const siteDesc = currentLang === 'en' ? currentSite.descEn : currentSite.descTh;
@@ -2076,11 +2123,11 @@
       document.getElementById('siteSubtitleDisplay').innerText = siteDesc;
       document.getElementById('todCompositeScore').innerText = compositeScore;
 
-      document.getElementById('metricRailDist').innerText = `${nearestRail.meters.toLocaleString()} ${t.mUnit} (${nearestRail.minutes} ${t.minUnit})`;
+      document.getElementById('metricRailDist').innerText = `${nearestRail.meters.toLocaleString()} ${t.mUnit} (~${nearestRail.minutes} ${t.minUnit})`;
       document.getElementById('metricRailName').innerText = railName;
-      document.getElementById('metricBusDist').innerText = `${nearestBus.meters.toLocaleString()} ${t.mUnit} (${nearestBus.minutes} ${t.minUnit})`;
+      document.getElementById('metricBusDist').innerText = `${nearestBus.meters.toLocaleString()} ${t.mUnit} (~${nearestBus.minutes} ${t.minUnit})`;
       document.getElementById('metricBusName').innerText = busName;
-      document.getElementById('metricPierDist').innerText = `${nearestPier.meters.toLocaleString()} ${t.mUnit} (${nearestPier.minutes} ${t.minUnit})`;
+      document.getElementById('metricPierDist').innerText = `${nearestPier.meters.toLocaleString()} ${t.mUnit} (~${nearestPier.minutes} ${t.minUnit})`;
       document.getElementById('metricPierName').innerText = pierName;
       document.getElementById('metricFarOsr').innerText = `${zoning.far} / ${zoning.osr}`;
 
@@ -2094,19 +2141,18 @@
       const polyPoints = scoresArr.map((val, i) => {
         const rad = (angles[i] * Math.PI) / 180;
         const r = (val / 100) * 80;
-        return `${(180 + r * Math.cos(rad)).toFixed(1)},${(130 + r * Math.sin(rad)).toFixed(1)}`;
+        return `${(190 + r * Math.cos(rad)).toFixed(1)},${(135 + r * Math.sin(rad)).toFixed(1)}`;
       }).join(' ');
       document.getElementById('radarDataPoly').setAttribute('points', polyPoints);
 
       const isCore = nearestRail.meters <= 400;
       const isSecondary = nearestRail.meters > 400 && nearestRail.meters <= 800;
 
-      // Formal Academic Thai & English Recommendations (Zero transliteration)
       const recs6Ds = currentLang === 'en' ? [
         {
           color: 'bg-amber-500',
           title: '1. Density (FAR & Massing):',
-          text: `Utilize statutory FAR (${zoning.far}) via a stepped podium-tower massing that concentrates high-intensity floor area toward ${railName} while respecting ${zoning.osr} OSR.`
+          text: `Utilize reference FAR (${zoning.far}) via a stepped podium-tower massing that concentrates high-intensity floor area toward ${railName} while respecting ${zoning.osr} OSR.`
         },
         {
           color: 'bg-orange-500',
@@ -2123,16 +2169,16 @@
         {
           color: 'bg-blue-600',
           title: '4. Destination Accessibility (Multimodal Link):',
-          text: `Establish direct wayfinding and first/last-mile transfers connecting ${railName}, ${busName} (${nearestBus.meters}m), and ${pierName} (${nearestPier.meters}m).`
+          text: `Establish direct wayfinding and first/last-mile transfers connecting ${railName}, ${busName} (~${nearestBus.meters}m straight-line), and ${pierName} (~${nearestPier.meters}m straight-line).`
         },
         {
           color: 'bg-purple-600',
           title: '5. Distance to Transit (Catchment Strategy):',
           text: isCore
-            ? `Project site sits inside the 400m Core TOD zone (${nearestRail.meters}m / ${nearestRail.minutes} min walk); prioritize direct elevated skywalk or grade-level plaza link to station exits.`
+            ? `Project site sits inside the 400m straight-line TOD buffer (${nearestRail.meters}m / ~${nearestRail.minutes} min est. walk); prioritize direct elevated skywalk or grade-level plaza link to station exits.`
             : isSecondary
-              ? `Project site lies in the 400–800m Secondary TOD ring (${nearestRail.meters}m); add shaded pedestrian shortcuts and micromobility docks to keep walks under 10 minutes.`
-              : `Project site is ${nearestRail.meters}m from rail; deploy dedicated electric feeder shuttles and covered bike-sharing hubs linking to ${railName}.`
+              ? `Project site lies in the 400–800m straight-line TOD buffer (${nearestRail.meters}m); add shaded pedestrian shortcuts and micromobility docks to keep walks under ~10 minutes.`
+              : `Project site is ${nearestRail.meters}m (straight-line) from rail; deploy dedicated electric feeder shuttles and covered bike-sharing hubs linking to ${railName}.`
         },
         {
           color: 'bg-teal-600',
@@ -2162,16 +2208,16 @@
         {
           color: 'bg-blue-600',
           title: '4. การเข้าถึงจุดหมายหลายรูปแบบ (Destination):',
-          text: `สร้างโครงข่ายป้ายนำทางและจุดเปลี่ยนถ่ายการเดินทางเชื่อมต่อระหว่าง${railName}, ${busName} (${nearestBus.meters} ม.) และ${pierName} (${nearestPier.meters} ม.)`
+          text: `สร้างโครงข่ายป้ายนำทางและจุดเปลี่ยนถ่ายการเดินทางเชื่อมต่อระหว่าง${railName}, ${busName} (ระยะเส้นตรง ${nearestBus.meters} ม.) และ${pierName} (ระยะเส้นตรง ${nearestPier.meters} ม.)`
         },
         {
           color: 'bg-purple-600',
           title: '5. กลยุทธ์ตามระยะห่างสถานี (Distance to Transit):',
           text: isCore
-            ? `ที่ตั้งโครงการอยู่ในระยะเดินหลัก 400 เมตร (${nearestRail.meters} ม. / เดิน ${nearestRail.minutes} นาที) ควรออกแบบทางเดินระดับดินหรือทางเดินลอยฟ้าเชื่อมตรงสู่ทางออกสถานี`
+            ? `ที่ตั้งโครงการอยู่ในรัศมีเส้นตรง 400 เมตร (${nearestRail.meters} ม. / ประมาณการเดิน ~${nearestRail.minutes} นาที) ควรออกแบบทางเดินระดับดินหรือทางเดินลอยฟ้าเชื่อมตรงสู่ทางออกสถานี`
             : isSecondary
-              ? `ที่ตั้งโครงการอยู่ในวงรัศมีรอง 400–800 เมตร (${nearestRail.meters} ม.) ควรเปิดเส้นทางลัดคนเดินที่ร่มรื่นและจุดจอดจักรยานสาธารณะเพื่อให้ถึงสถานีภายใน 10 นาที`
-              : `ที่ตั้งโครงการอยู่ห่างจากสถานีรถไฟฟ้า ${nearestRail.meters} เมตร ควรจัดระบบรถโดยสารไฟฟ้าเชื่อมต่อ (Feeder Shuttle) และจุดจอดแล้วจรมุ่งสู่${railName}`
+              ? `ที่ตั้งโครงการอยู่ในวงรัศมีเส้นตรง 400–800 เมตร (${nearestRail.meters} ม.) ควรเปิดเส้นทางลัดคนเดินที่ร่มรื่นและจุดจอดจักรยานสาธารณะเพื่อให้ถึงสถานีภายในประมาณ 10 นาที`
+              : `ที่ตั้งโครงการอยู่ห่างจากสถานีรถไฟฟ้าในระยะเส้นตรง ${nearestRail.meters} เมตร ควรจัดระบบรถโดยสารไฟฟ้าเชื่อมต่อ (Feeder Shuttle) และจุดจอดแล้วจรมุ่งสู่${railName}`
         },
         {
           color: 'bg-teal-600',
@@ -2208,15 +2254,15 @@
         : `วิกฤต ${phys.pmPeak} µg/m³ (ธ.ค.–มี.ค.)`;
 
       const lynchText = currentLang === 'en'
-        ? `The project site anchors a primary visual axis toward ${railName} (${nearestRail.meters}m away) and functions as a legible district landmark.`
-        : `พื้นที่ศึกษามีแนวแกนสายตาหลักเชื่อมต่อตรงไปยัง${railName} (ระยะห่าง ${nearestRail.meters} เมตร) และทำหน้าที่เป็นจุดหมายตาที่ชัดเจนของย่าน`;
+        ? `The project site anchors a primary visual axis toward ${railName} (${nearestRail.meters}m straight-line distance) and functions as a legible district landmark.`
+        : `พื้นที่ศึกษามีแนวแกนสายตาหลักเชื่อมต่อตรงไปยัง${railName} (ระยะเส้นตรง ${nearestRail.meters} เมตร) และทำหน้าที่เป็นจุดหมายตาที่ชัดเจนของย่าน`;
       const lynchRec = currentLang === 'en'
         ? `→ Architectural Rec: Position the Main Entrance Portal along the ${railName} sightline with a double-height corner atrium for clear wayfinding.`
         : `→ ข้อเสนอแนะเชิงออกแบบ: กำหนดตำแหน่งทางเข้าหลักของอาคารรับแนวแกนสายตาจาก${railName} พร้อมโถงมุมอาคารสูง 2 ชั้นเพื่อความชัดเจนในการนำทาง`;
 
       const whiteText = currentLang === 'en'
-        ? `Ground datum is +${phys.elevMsl}m MSL; annual temperature averages ${phys.avgTemp}°C (peak ${phys.maxTemp}°C) with annual PM2.5 at ${phys.pmAvg} µg/m³.`
-        : `ระดับพื้นดินเดิมอยู่ที่ +${phys.elevMsl} ม.รทก. อุณหภูมิเฉลี่ยทั้งปี ${phys.avgTemp}°C (สูงสุด ${phys.maxTemp}°C) และค่าฝุ่นละออง PM2.5 เฉลี่ย ${phys.pmAvg} µg/m³`;
+        ? `Estimated ground datum is +${phys.elevMsl}m MSL; annual temperature averages ${phys.avgTemp}°C (peak ${phys.maxTemp}°C) with annual PM2.5 at ${phys.pmAvg} µg/m³.`
+        : `ระดับพื้นดินประมาณการอยู่ที่ +${phys.elevMsl} ม.รทก. อุณหภูมิเฉลี่ยทั้งปี ${phys.avgTemp}°C (สูงสุด ${phys.maxTemp}°C) และค่าฝุ่นละออง PM2.5 เฉลี่ย ${phys.pmAvg} µg/m³`;
       const whiteRec = currentLang === 'en'
         ? `→ Architectural Rec: Elevate Ground FFL to ≥ +${phys.recFfl}m with retention bioswales; orient long facades N–S, apply deep West shading louvers, and place dense evergreen PM2.5 filter buffers + MERV-13 fresh air intakes facing the road.`
         : `→ ข้อเสนอแนะเชิงออกแบบ: ยกระดับพื้นชั้นที่ 1 ไม่ต่ำกว่า +${phys.recFfl} ม.รทก. พร้อมบ่อหน่วงน้ำฝน วางแกนอาคารยาวแนวตะวันออก–ตะวันตกเพื่อลดรังสีความร้อนยามบ่าย และปลูกแนวไม้พุ่มใบละเอียดกรองฝุ่น PM2.5 ร่วมกับระบบเติมอากาศกรองฝุ่นด้านติดถนนสายหลัก`;
@@ -2252,21 +2298,25 @@
         zoningLabel: zoningName,
         farOsr: `${zoning.far} / ${zoning.osr}`,
         todClass,
-        itdpLabel,
+        prelimLabel,
         compositeScore,
-        todClassAndTier: `${todClass} | ${itdpLabel} (${compositeScore}/100)`,
+        todClassAndScore: `${todClass} | ${prelimLabel} (${compositeScore}/100)`,
         nearestRailNode: nearestRail.node,
         railName,
         railMeters: nearestRail.meters,
         railMinutes: nearestRail.minutes,
-        nearestRailText: `${railName} (${nearestRail.meters.toLocaleString()} ${t.mUnit} / ${nearestRail.minutes} ${t.minUnit})`,
+        nearestRailText: currentLang === 'en'
+          ? `${railName} (${nearestRail.meters.toLocaleString()} m straight-line / ~${nearestRail.minutes} min est. walk)`
+          : `${railName} (ระยะเส้นตรง ${nearestRail.meters.toLocaleString()} ม. / ประมาณการเดิน ~${nearestRail.minutes} นาที)`,
         busName,
         busMeters: nearestBus.meters,
         busMinutes: nearestBus.minutes,
         pierName,
         pierMeters: nearestPier.meters,
         pierMinutes: nearestPier.minutes,
-        feederText: `${pierName} (${nearestPier.meters.toLocaleString()} ${t.mUnit}) | ${busName} (${nearestBus.meters.toLocaleString()} ${t.mUnit})`,
+        feederText: currentLang === 'en'
+          ? `${pierName} (${nearestPier.meters.toLocaleString()} m straight-line) | ${busName} (${nearestBus.meters.toLocaleString()} m straight-line)`
+          : `${pierName} (เส้นตรง ${nearestPier.meters.toLocaleString()} ม.) | ${busName} (เส้นตรง ${nearestBus.meters.toLocaleString()} ม.)`,
         elevMsl: phys.elevMsl,
         recFfl: phys.recFfl,
         avgTemp: phys.avgTemp,
@@ -2360,6 +2410,9 @@
       document.getElementById('ui-layer-feeder').innerText = t.layerFeeder;
       document.getElementById('ui-layer-buffers').innerText = t.layerBuffers;
 
+      document.getElementById('ui-map-disclaimer').innerText = t.mapDisclaimer;
+      document.querySelector('#ui-distance-method-note span').innerText = t.distanceMethodNote;
+
       document.getElementById('mapModeIndicator').innerText = activeMainTab === 'arch' ? t.modeArchTxt : t.modeTodTxt;
       document.getElementById('ui-map-legend').innerHTML = activeMainTab === 'arch' ? t.archLegendHTML : t.todLegendHTML;
 
@@ -2413,25 +2466,27 @@
       document.getElementById('ui-student-lbl').innerText = t.studentLbl;
       document.getElementById('studentNameInput').placeholder = t.studentPlaceholder;
       document.getElementById('ui-eval-heading').innerText = t.evalHeading;
+      document.getElementById('ui-eval-reset').innerText = t.evalReset;
       document.getElementById('ui-eval-q1').innerText = t.evalQ1;
       document.getElementById('ui-eval-q2').innerText = t.evalQ2;
       document.getElementById('ui-eval-q3').innerText = t.evalQ3;
 
-      document.getElementById('certHeaderTitle').innerText = t.certHeaderTitle;
-      document.getElementById('certHeaderCredit').innerHTML = t.certHeaderCredit;
-      document.getElementById('certAccessDate').innerHTML = t.certAccessDate;
-      document.getElementById('certLblUser').innerText = t.certLblUser;
-      document.getElementById('certLblSite').innerText = t.certLblSite;
-      document.getElementById('certLblCoord').innerText = t.certLblCoord;
-      document.getElementById('certLblZone').innerText = t.certLblZone;
-      document.getElementById('certLblTod').innerText = t.certLblTod;
-      document.getElementById('certLblRail').innerText = t.certLblRail;
-      document.getElementById('certLblFeeder').innerText = t.certLblFeeder;
-      document.getElementById('certLblPhys').innerText = t.certLblPhys;
-      document.getElementById('certLbl6Ds').innerText = t.certLbl6Ds;
-      document.getElementById('certLblArch').innerText = t.certLblArch;
-      document.getElementById('certFooterRefs').innerText = t.certFooterRefs;
-      document.getElementById('certLblEval').innerText = t.certLblEval;
+      document.getElementById('repHeaderTitle').innerText = t.repHeaderTitle;
+      document.getElementById('repHeaderCredit').innerHTML = t.repHeaderCredit;
+      document.getElementById('repAccessDate').innerHTML = t.repAccessDate;
+      document.getElementById('repLblUser').innerText = t.repLblUser;
+      document.getElementById('repLblSite').innerText = t.repLblSite;
+      document.getElementById('repLblCoord').innerText = t.repLblCoord;
+      document.getElementById('repLblZone').innerText = t.repLblZone;
+      document.getElementById('repLblTod').innerText = t.repLblTod;
+      document.getElementById('repLblRail').innerText = t.repLblRail;
+      document.getElementById('repLblFeeder').innerText = t.repLblFeeder;
+      document.getElementById('repLblPhys').innerText = t.repLblPhys;
+      document.getElementById('repLbl6Ds').innerText = t.repLbl6Ds;
+      document.getElementById('repLblArch').innerText = t.repLblArch;
+      document.getElementById('repDisclaimerBox').innerText = t.repDisclaimerBox;
+      document.getElementById('repFooterRefs').innerText = t.repFooterRefs;
+      document.getElementById('repLblEval').innerText = t.repLblEval;
       document.getElementById('ui-download-btn').innerText = t.downloadBtn;
       document.getElementById('ui-close-btn').innerText = t.closeBtn;
 
@@ -2446,7 +2501,7 @@
       populatePresetDropdown();
       rebuildMapOverlays();
       runFullSiteAnalysis();
-      syncCertificatePreview();
+      syncReportPreview();
     }
 
     // =========================================================================
@@ -2505,40 +2560,72 @@
     }
 
     // =========================================================================
-    // 8. EVALUATION & DOWNLOADABLE PNG CERTIFICATE
+    // 8. UNSELECTED EVALUATION FORM & DOWNLOADABLE PNG SITE REPORT
     // =========================================================================
-    function setRating(q, val) {
-      ratings[q] = val;
-      const container = document.getElementById(`likert-q${q}`);
-      Array.from(container.children).forEach((btn, idx) => {
-        if (idx + 1 === val) {
-          btn.className = 'px-2.5 py-1 rounded border border-brand-600 bg-brand-600 text-white font-bold';
-        } else {
-          btn.className = 'px-2.5 py-1 rounded border border-slate-300 bg-white';
-        }
+    function renderLikertButtons() {
+      [1, 2, 3].forEach(q => {
+        const container = document.getElementById(`likert-q${q}`);
+        const selectedVal = ratings[q];
+        Array.from(container.children).forEach((btn, idx) => {
+          const v = idx + 1;
+          if (selectedVal !== null && v === selectedVal) {
+            btn.className = 'px-2.5 py-1 rounded border border-brand-600 bg-brand-600 text-white font-bold cursor-pointer';
+          } else {
+            btn.className = 'px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:border-brand-400 cursor-pointer';
+          }
+        });
       });
-      syncCertificatePreview();
     }
 
-    function syncCertificatePreview() {
+    function setRating(q, val) {
+      ratings[q] = val;
+      renderLikertButtons();
+      syncReportPreview();
+    }
+
+    function resetRatings() {
+      ratings = { 1: null, 2: null, 3: null };
+      renderLikertButtons();
+      syncReportPreview();
+    }
+
+    function getFormattedEvaluationStatus() {
+      const t = I18N[currentLang];
+      const vals = [ratings[1], ratings[2], ratings[3]];
+      const answered = vals.filter(v => v !== null);
+      if (answered.length === 0) {
+        return t.evalNotRated;
+      }
+      const displayStr = vals.map(v => (v !== null ? v : '-')).join(' / ');
+      if (answered.length === 3) {
+        const avg = (answered.reduce((a, b) => a + b, 0) / 3).toFixed(2);
+        return currentLang === 'en'
+          ? `${displayStr} (Mean: ${avg} / 5.00)`
+          : `${displayStr} (เฉลี่ย ${avg} / 5.00)`;
+      }
+      return displayStr;
+    }
+
+    function syncReportPreview() {
       const t = I18N[currentLang];
       const studentVal = document.getElementById('studentNameInput').value.trim();
-      document.getElementById('certStudent').innerText = studentVal || t.unspecifiedUser;
-      document.getElementById('certSiteName').innerText = latestResults.siteName || '-';
-      document.getElementById('certCoords').innerText = latestResults.coordsText || '-';
-      document.getElementById('certZoning').innerText = latestResults.zoningLabel || '-';
-      document.getElementById('certTodClass').innerText = latestResults.todClassAndTier || '-';
-      document.getElementById('certRail').innerText = latestResults.nearestRailText || '-';
-      document.getElementById('certFeeder').innerText = latestResults.feederText || '-';
-      document.getElementById('certPhysData').innerText = latestResults.physSummary || '-';
-      document.getElementById('cert6DsSummary').innerText = latestResults.scores6Ds || '-';
-      document.getElementById('certArchSummary').innerText = latestResults.archSummary || '-';
-      document.getElementById('certEvalScore').innerText = `${ratings[1]} / ${ratings[2]} / ${ratings[3]}`;
-      document.getElementById('certTimestamp').innerText = new Date().toLocaleString(currentLang === 'en' ? 'en-GB' : 'th-TH');
+      document.getElementById('repStudent').innerText = studentVal || t.unspecifiedUser;
+      document.getElementById('repSiteName').innerText = latestResults.siteName || '-';
+      document.getElementById('repCoords').innerText = latestResults.coordsText || '-';
+      document.getElementById('repZoning').innerText = latestResults.zoningLabel || '-';
+      document.getElementById('repTodClass').innerText = latestResults.todClassAndScore || '-';
+      document.getElementById('repRail').innerText = latestResults.nearestRailText || '-';
+      document.getElementById('repFeeder').innerText = latestResults.feederText || '-';
+      document.getElementById('repPhysData').innerText = latestResults.physSummary || '-';
+      document.getElementById('rep6DsSummary').innerText = latestResults.scores6Ds || '-';
+      document.getElementById('repArchSummary').innerText = latestResults.archSummary || '-';
+      document.getElementById('repEvalScore').innerText = getFormattedEvaluationStatus();
+      document.getElementById('repTimestamp').innerText = new Date().toLocaleString(currentLang === 'en' ? 'en-GB' : 'th-TH');
     }
 
     function openReportModal() {
-      syncCertificatePreview();
+      renderLikertButtons();
+      syncReportPreview();
       const modal = document.getElementById('reportModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -2550,11 +2637,11 @@
       modal.classList.remove('flex');
     }
 
-    function downloadCertificatePNG() {
-      const target = document.getElementById('certificateCaptureArea');
+    function downloadSiteReportPNG() {
+      const target = document.getElementById('reportCaptureArea');
       html2canvas(target, { scale: 2, backgroundColor: '#FFFFFF' }).then(canvas => {
         const link = document.createElement('a');
-        link.download = `SitePulse_Nonthaburi_TOD_${currentLang.toUpperCase()}_${Date.now()}.png`;
+        link.download = `SitePulse_Site_Analysis_Report_${currentLang.toUpperCase()}_${Date.now()}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       });
@@ -2591,22 +2678,22 @@
       const r = latestResults;
       const isEn = currentLang === 'en';
       const header = isEn
-        ? `=== SitePulse : Nonthaburi TOD & Architectural Site Analysis ===\nDeveloped by Lecturer Natcha Lohapiriyakul and Lecturer Pornchai Lohapiriyakul (RMUTSB)\nData Accessed: December 2, 2026`
-        : `=== SitePulse : รายงานวิเคราะห์ TOD และบริบทพื้นที่ทางสถาปัตยกรรม จ.นนทบุรี ===\nพัฒนาโดย อาจารย์ณัชชา โลหะพิริยกุล และ อาจารย์พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)\nเข้าถึงข้อมูลล่าสุด: 2 ธันวาคม 2569`;
+        ? `=== SitePulse : Transit & Urban Context Analyzer (Nonthaburi TOD Edition) ===\nDeveloped by Lecturer Natcha Lohapiriyakul and Lecturer Pornchai Lohapiriyakul (RMUTSB)\nData Last Accessed: December 2, 2026`
+        : `=== SitePulse : รายงานวิเคราะห์ที่ตั้งโครงการและศักยภาพ TOD เบื้องต้น (จ.นนทบุรี) ===\nพัฒนาโดย อาจารย์ณัชชา โลหะพิริยกุล และ อาจารย์พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)\nเข้าถึงข้อมูลล่าสุด: 2 ธันวาคม 2569`;
 
       const basics = isEn
-        ? `\n[1. PROJECT SITE & STATUTORY CONTEXT]\n- Project Site: ${r.siteName}\n- Coordinates: ${r.coordsText}\n- DPT Zoning: ${r.zoningLabel} (Max FAR / Min OSR: ${r.farOsr})\n- TOD Classification & ITDP Tier: ${r.todClassAndTier}\n- Nearest Rail: ${r.nearestRailText}\n- Nearest Bus / Pier: ${r.feederText}\n- Nonthaburi Physical Data: Elevation +${r.elevMsl}m MSL (Rec. FFL >= +${r.recFfl}m) | Annual Temp ${r.avgTemp}°C (Max ${r.maxTemp}°C / Min ${r.minTemp}°C) | Annual PM2.5 ${r.pmAvg} µg/m³ (Peak ${r.pmPeak} µg/m³)`
-        : `\n[1. ข้อมูลที่ตั้งโครงการและกฎหมายผังเมือง]\n- ที่ตั้งโครงการ: ${r.siteName}\n- พิกัดภูมิศาสตร์: ${r.coordsText}\n- ผังเมืองรวม จ.นนทบุรี: ${r.zoningLabel} (ค่า FAR / OSR: ${r.farOsr})\n- ระดับ TOD และเกณฑ์สากล ITDP: ${r.todClassAndTier}\n- สถานีรถไฟฟ้าใกล้สุด: ${r.nearestRailText}\n- ท่าเรือ / รถเมล์ใกล้สุด: ${r.feederText}\n- ข้อมูลกายภาพเฉพาะพื้นที่: ระดับดิน +${r.elevMsl} ม.รทก. (แนะนำพื้นชั้น 1 >= +${r.recFfl} ม.) | อุณหภูมิเฉลี่ย ${r.avgTemp}°C (สูงสุด ${r.maxTemp}°C / ต่ำสุด ${r.minTemp}°C) | ค่าฝุ่น PM2.5 เฉลี่ย ${r.pmAvg} µg/m³ (ช่วงวิกฤต ${r.pmPeak} µg/m³)`;
+        ? `\n[1. PROJECT SITE & REFERENCE CONTEXT]\n- Project Site: ${r.siteName}\n- Coordinates: ${r.coordsText}\n- DPT Zoning (Reference): ${r.zoningLabel} (Max FAR / Min OSR: ${r.farOsr})\n- Preliminary TOD Score: ${r.todClassAndScore}\n- Nearest Rail (Straight-Line): ${r.nearestRailText}\n- Nearest Bus / Pier (Straight-Line): ${r.feederText}\n- Nonthaburi Physical Data (Estimated): Elevation +${r.elevMsl}m MSL (Rec. FFL >= +${r.recFfl}m) | Annual Temp ${r.avgTemp}°C (Max ${r.maxTemp}°C / Min ${r.minTemp}°C) | Annual PM2.5 ${r.pmAvg} µg/m³ (Peak ${r.pmPeak} µg/m³)`
+        : `\n[1. ข้อมูลที่ตั้งโครงการและบริบทอ้างอิง]\n- ที่ตั้งโครงการ: ${r.siteName}\n- พิกัดภูมิศาสตร์: ${r.coordsText}\n- ผังเมืองรวม จ.นนทบุรี (ข้อมูลอ้างอิง): ${r.zoningLabel} (ค่า FAR / OSR: ${r.farOsr})\n- คะแนน TOD เบื้องต้นของ SitePulse: ${r.todClassAndScore}\n- สถานีรถไฟฟ้าใกล้สุด (ระยะเส้นตรง): ${r.nearestRailText}\n- ท่าเรือ / รถเมล์ใกล้สุด (ระยะเส้นตรง): ${r.feederText}\n- ข้อมูลกายภาพเฉพาะพื้นที่ (ค่าประมาณ): ระดับดิน +${r.elevMsl} ม.รทก. (แนะนำพื้นชั้น 1 >= +${r.recFfl} ม.) | อุณหภูมิเฉลี่ย ${r.avgTemp}°C (สูงสุด ${r.maxTemp}°C / ต่ำสุด ${r.minTemp}°C) | ค่าฝุ่น PM2.5 เฉลี่ย ${r.pmAvg} µg/m³ (ช่วงวิกฤต ${r.pmPeak} µg/m³)`;
 
       const recs6Text = r.recs6Ds.map(item => `  * ${item.title} ${item.text}`).join('\n');
       const sec6Ds = isEn
-        ? `\n[2. TOD 6Ds SCORES & RECOMMENDATIONS]\n- Scores: ${r.scores6Ds}\n${recs6Text}`
-        : `\n[2. คะแนนและข้อเสนอแนะ TOD 6 มิติ (6Ds)]\n- คะแนนรายด้าน: ${r.scores6Ds}\n${recs6Text}`;
+        ? `\n[2. SITEPULSE PRELIMINARY TOD 6Ds SCORES & RECOMMENDATIONS]\n- Scores: ${r.scores6Ds}\n${recs6Text}`
+        : `\n[2. คะแนน TOD เบื้องต้นของ SitePulse และข้อเสนอแนะ 6 มิติ (6Ds)]\n- คะแนนรายด้าน: ${r.scores6Ds}\n${recs6Text}`;
 
       const a = r.archDetails;
       const secArch = isEn
-        ? `\n[3. 4-PILLAR ARCHITECTURAL SITE RECOMMENDATIONS]\n  1) Kevin Lynch: ${a.lynchText} ${a.lynchRec}\n  2) Edward T. White: ${a.whiteText} ${a.whiteRec}\n  3) Jan Gehl: ${a.gehlText} ${a.gehlRec}\n  4) Francis D.K. Ching: ${a.chingText} ${a.chingRec}`
-        : `\n[3. ข้อเสนอแนะการออกแบบสถาปัตยกรรม 4 เสาหลัก]\n  1) Kevin Lynch: ${a.lynchText} ${a.lynchRec}\n  2) Edward T. White: ${a.whiteText} ${a.whiteRec}\n  3) Jan Gehl: ${a.gehlText} ${a.gehlRec}\n  4) Francis D.K. Ching: ${a.chingText} ${a.chingRec}`;
+        ? `\n[3. 4-PILLAR ARCHITECTURAL SITE RECOMMENDATIONS]\n  1) Kevin Lynch: ${a.lynchText} ${a.lynchRec}\n  2) Edward T. White: ${a.whiteText} ${a.whiteRec}\n  3) Jan Gehl: ${a.gehlText} ${a.gehlRec}\n  4) Francis D.K. Ching: ${a.chingText} ${a.chingRec}\n\n[DISCLAIMER]\n${I18N.en.mapDisclaimer}`
+        : `\n[3. ข้อเสนอแนะการออกแบบสถาปัตยกรรม 4 เสาหลัก]\n  1) Kevin Lynch: ${a.lynchText} ${a.lynchRec}\n  2) Edward T. White: ${a.whiteText} ${a.whiteRec}\n  3) Jan Gehl: ${a.gehlText} ${a.gehlRec}\n  4) Francis D.K. Ching: ${a.chingText} ${a.chingRec}\n\n[คำกำกับขอบเขตข้อมูล]\n${I18N.th.mapDisclaimer}`;
 
       return `${header}\n${basics}\n${sec6Ds}\n${secArch}`;
     }
@@ -2629,26 +2716,27 @@
     function exportCSVData() {
       const r = latestResults;
       const headers = [
-        'Project_Site_Name', 'Latitude', 'Longitude', 'DPT_Zoning', 'FAR_OSR',
-        'TOD_Catchment', 'ITDP_Tier', 'TOD_Composite_Score',
+        'Project_Site_Name', 'Latitude', 'Longitude', 'DPT_Zoning_Reference', 'FAR_OSR',
+        'TOD_StraightLine_Buffer', 'SitePulse_Preliminary_TOD_Level', 'SitePulse_Preliminary_TOD_Score',
         'D1_Density', 'D2_Diversity', 'D3_Design', 'D4_Destination', 'D5_Distance', 'D6_Demand_Mgmt',
-        'Nearest_Rail', 'Rail_Walk_Meters', 'Rail_Walk_Min',
-        'Nearest_Bus', 'Bus_Walk_Meters', 'Nearest_Pier', 'Pier_Walk_Meters',
-        'Elevation_MSL_m', 'Recommended_FFL_m', 'Annual_Temp_Avg_C', 'PM25_Annual_ug_m3',
-        'Authors', 'Data_Accessed_Date'
+        'Nearest_Rail', 'Rail_StraightLine_Meters', 'Rail_Est_Walk_Min',
+        'Nearest_Bus', 'Bus_StraightLine_Meters', 'Nearest_Pier', 'Pier_StraightLine_Meters',
+        'Est_Elevation_MSL_m', 'Recommended_FFL_m', 'Annual_Temp_Avg_C', 'PM25_Annual_ug_m3',
+        'Authors', 'Data_Last_Accessed_Date', 'Academic_Disclaimer'
       ];
       const d = r.dScoresObj;
       const row = [
         `"${r.siteName.replace(/"/g, '""')}"`,
         r.lat.toFixed(5), r.lng.toFixed(5),
         `"${r.zoningLabel}"`, `"${r.farOsr}"`,
-        `"${r.todClass}"`, `"${r.itdpLabel}"`, r.compositeScore,
+        `"${r.todClass}"`, `"${r.prelimLabel}"`, r.compositeScore,
         d.density, d.diversity, d.design, d.destination, d.distance, d.demandMgmt,
         `"${r.railName}"`, r.railMeters, r.railMinutes,
         `"${r.busName}"`, r.busMeters, `"${r.pierName}"`, r.pierMeters,
         r.elevMsl, r.recFfl, r.avgTemp, r.pmAvg,
         '"Lecturer Natcha Lohapiriyakul & Lecturer Pornchai Lohapiriyakul (RMUTSB)"',
-        '"2026-12-02"'
+        '"2026-12-02"',
+        `"${I18N[currentLang].mapDisclaimer}"`
       ];
       const csvContent = '\uFEFF' + headers.join(',') + '\n' + row.join(',');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -2681,7 +2769,8 @@
         metadata: {
           title: 'SitePulse : Transit & Urban Context Analyzer (Nonthaburi TOD Edition)',
           authors: 'Lecturer Natcha Lohapiriyakul and Lecturer Pornchai Lohapiriyakul (RMUTSB)',
-          dataAccessed: '2026-12-02'
+          dataLastAccessed: '2026-12-02',
+          disclaimer: I18N[currentLang].mapDisclaimer
         },
         features: [
           {
@@ -2689,15 +2778,15 @@
             properties: {
               featureRole: 'Selected_Project_Site',
               siteName: r.siteName,
-              dptZoning: r.zoningLabel,
+              dptZoningReference: r.zoningLabel,
               farOsr: r.farOsr,
-              todClass: r.todClass,
-              itdpTier: r.itdpLabel,
-              todCompositeScore: r.compositeScore,
+              todStraightLineBuffer: r.todClass,
+              sitePulsePreliminaryTODLevel: r.prelimLabel,
+              sitePulsePreliminaryTODScore: r.compositeScore,
               scores6Ds: r.dScoresObj,
-              nearestRail: r.nearestRailText,
-              nearestFeeder: r.feederText,
-              elevationMSL_m: r.elevMsl,
+              nearestRailStraightLine: r.nearestRailText,
+              nearestFeederStraightLine: r.feederText,
+              estElevationMSL_m: r.elevMsl,
               recommendedFFL_m: r.recFfl,
               annualTempAvg_C: r.avgTemp,
               annualPM25_ugm3: r.pmAvg
@@ -2709,7 +2798,7 @@
           },
           {
             type: 'Feature',
-            properties: { featureRole: 'Core_TOD_Walk_Buffer_400m', radiusMeters: 400 },
+            properties: { featureRole: 'StraightLine_TOD_Buffer_400m', radiusMeters: 400 },
             geometry: {
               type: 'Polygon',
               coordinates: createCirclePolygonCoords(r.lat, r.lng, 400)
@@ -2717,7 +2806,7 @@
           },
           {
             type: 'Feature',
-            properties: { featureRole: 'Secondary_TOD_Walk_Buffer_800m', radiusMeters: 800 },
+            properties: { featureRole: 'StraightLine_TOD_Buffer_800m', radiusMeters: 800 },
             geometry: {
               type: 'Polygon',
               coordinates: createCirclePolygonCoords(r.lat, r.lng, 800)
@@ -2762,19 +2851,20 @@
             @page { size: A4; margin: 14mm; }
             body { font-family: 'IBM Plex Sans Thai', 'Inter', sans-serif; color: #0F172A; line-height: 1.45; margin: 0; padding: 0; }
             .header { border-bottom: 2.5px solid #0F172A; padding-bottom: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-start; }
-            .title { font-size: 17px; font-weight: 700; color: #EA580C; }
+            .title { font-size: 16px; font-weight: 700; color: #EA580C; }
             .credits { font-size: 11px; color: #334155; margin-top: 3px; }
             .meta { text-align: right; font-size: 10px; color: #475569; }
-            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px; font-size: 11px; margin-bottom: 12px; }
-            .sec-title { font-size: 13px; font-weight: 700; color: #0F172A; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; margin: 12px 0 8px; }
+            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px; font-size: 11px; margin-bottom: 10px; }
+            .disclaimer { background: #FFFBEB; border: 1px solid #FDE68A; color: #78350F; border-radius: 6px; padding: 7px 9px; font-size: 10px; margin-bottom: 10px; }
+            .sec-title { font-size: 13px; font-weight: 700; color: #0F172A; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; margin: 10px 0 8px; }
             .arch-box { border: 1px solid #E2E8F0; border-radius: 6px; padding: 7px 9px; margin-bottom: 6px; font-size: 11px; }
-            .footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid #CBD5E1; font-size: 9.5px; color: #64748B; }
+            .footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid #CBD5E1; font-size: 9.5px; color: #64748B; }
             @media print { .no-print { display: none; } }
           </style>
         </head>
         <body>
           <div class="no-print" style="background:#0F172A;color:#fff;padding:8px 14px;margin-bottom:12px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-            <span>${isEn ? 'A4 Print-Ready Site Analysis Report' : 'รายงานผลการวิเคราะห์พื้นที่ศึกษาขนาด A4 พร้อมพิมพ์ / บันทึกเป็น PDF'}</span>
+            <span>${isEn ? 'A4 Print-Ready Preliminary Site Analysis Report' : 'รายงานผลการวิเคราะห์ที่ตั้งโครงการเบื้องต้นขนาด A4 พร้อมพิมพ์ / บันทึกเป็น PDF'}</span>
             <button onclick="window.print()" style="background:#EA580C;color:#fff;border:none;padding:6px 14px;border-radius:5px;font-weight:700;cursor:pointer;">${isEn ? 'Print / Save PDF' : 'พิมพ์ / บันทึก PDF'}</button>
           </div>
 
@@ -2786,7 +2876,7 @@
                 : 'พัฒนาโดย <strong>อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong>อาจารย์พรชัย โลหะพิริยกุล</strong> (มทร.สุวรรณภูมิ)'}</div>
             </div>
             <div class="meta">
-              <div>${isEn ? 'Data Accessed: <strong>Dec 2, 2026</strong>' : 'เข้าถึงข้อมูลล่าสุด: <strong>2 ธ.ค. 2569</strong>'}</div>
+              <div>${isEn ? 'Data Last Accessed: <strong>December 2, 2026</strong>' : 'เข้าถึงข้อมูลล่าสุด: <strong>2 ธันวาคม 2569</strong>'}</div>
               <div>${isEn ? 'Analyst:' : 'ผู้วิเคราะห์:'} <strong>${studentVal}</strong></div>
             </div>
           </div>
@@ -2794,14 +2884,18 @@
           <div class="grid">
             <div><strong>${isEn ? 'Project Site:' : 'ที่ตั้งโครงการ:'}</strong> ${r.siteName}</div>
             <div><strong>${isEn ? 'Coordinates:' : 'พิกัดภูมิศาสตร์:'}</strong> ${r.coordsText}</div>
-            <div><strong>${isEn ? 'DPT Land-Use Zoning:' : 'ผังเมืองรวม จ.นนทบุรี:'}</strong> ${r.zoningLabel} (FAR/OSR: ${r.farOsr})</div>
-            <div><strong>${isEn ? 'TOD & ITDP Tier:' : 'ระดับ TOD & ITDP:'}</strong> ${r.todClassAndTier}</div>
-            <div><strong>${isEn ? 'Nearest Rail Transit:' : 'สถานีรถไฟฟ้าใกล้สุด:'}</strong> ${r.nearestRailText}</div>
-            <div><strong>${isEn ? 'Pier & Bus Feeder:' : 'ท่าเรือ & รถเมล์ใกล้สุด:'}</strong> ${r.feederText}</div>
-            <div style="grid-column: span 2;"><strong>${isEn ? 'Nonthaburi Physical Metrics:' : 'ข้อมูลกายภาพเฉพาะพื้นที่:'}</strong> ${r.physSummary} (${isEn ? `Rec. FFL >= +${r.recFfl}m` : `แนะนำพื้นชั้น 1 >= +${r.recFfl} ม.`})</div>
+            <div><strong>${isEn ? 'DPT Land-Use Zoning (Ref.):' : 'ผังเมืองรวม จ.นนทบุรี (อ้างอิง):'}</strong> ${r.zoningLabel} (FAR/OSR: ${r.farOsr})</div>
+            <div><strong>${isEn ? 'Preliminary TOD Score:' : 'คะแนน TOD เบื้องต้น:'}</strong> ${r.todClassAndScore}</div>
+            <div><strong>${isEn ? 'Nearest Rail (Straight-Line):' : 'สถานีรถไฟฟ้าใกล้สุด (เส้นตรง):'}</strong> ${r.nearestRailText}</div>
+            <div><strong>${isEn ? 'Pier & Bus (Straight-Line):' : 'ท่าเรือ & รถเมล์ (เส้นตรง):'}</strong> ${r.feederText}</div>
+            <div style="grid-column: span 2;"><strong>${isEn ? 'Nonthaburi Physical Metrics (Est.):' : 'ข้อมูลกายภาพเฉพาะพื้นที่ (ประมาณการ):'}</strong> ${r.physSummary} (${isEn ? `Rec. FFL >= +${r.recFfl}m` : `แนะนำพื้นชั้น 1 >= +${r.recFfl} ม.`})</div>
           </div>
 
-          <div class="sec-title">${isEn ? '1. TOD 6Ds Evaluation & Actionable Planning Recommendations' : '1. ผลการประเมิน TOD 6 มิติ (6Ds) และข้อเสนอแนะเชิงวางผัง'}</div>
+          <div class="disclaimer">
+            <strong>${isEn ? 'Academic Reference Notice:' : 'คำกำกับขอบเขตข้อมูล:'}</strong> ${I18N[currentLang].repDisclaimerBox}
+          </div>
+
+          <div class="sec-title">${isEn ? '1. SitePulse Preliminary TOD 6Ds Evaluation & Planning Recommendations' : '1. ผลการประเมิน TOD 6 มิติเบื้องต้นของ SitePulse และข้อเสนอแนะเชิงวางผัง'}</div>
           <div style="font-size:11px;font-weight:600;margin-bottom:8px;color:#334155;">${r.scores6Ds}</div>
           ${recs6Rows}
 
@@ -2813,8 +2907,8 @@
 
           <div class="footer">
             ${isEn
-              ? 'Sources: DPT Nonthaburi Comprehensive Plan B.E. 2566, MRTA, SRT, Marine Dept., BMTA, RTSD/HII (Elevation), TMD (Climate), PCD/Air4Thai (PM2.5) [Accessed: December 2, 2026]; ITDP TOD Standard v3.0 (USA) & OTP Thailand TOD Master Plan.'
-              : 'แหล่งอ้างอิง: กฎกระทรวงผังเมืองรวมจังหวัดนนทบุรี พ.ศ. 2566 (กรมโยธาธิการและผังเมือง), รฟม., รฟท., กรมเจ้าท่า, ขสมก., กรมแผนที่ทหาร/สสน., กรมอุตุนิยมวิทยา, กรมควบคุมมลพิษ [เข้าถึงข้อมูลล่าสุด: 2 ธันวาคม 2569]; ITDP TOD Standard v3.0 และแผนแม่บท TOD สนข.'}
+              ? 'Sources: DPT Nonthaburi Comprehensive Plan B.E. 2566, MRTA, SRT, Marine Dept., BMTA, RTSD/HII (Elevation), TMD (Climate), PCD/Air4Thai (PM2.5) [Data Last Accessed: December 2, 2026]; Theoretical Frameworks: Cervero & Kockelman (1997), Ewing & Cervero (2010), ITDP TOD Standard v3.0, OTP Thailand, Lynch (1960), White (1983), Gehl (2010), Ching (2014).'
+              : 'แหล่งอ้างอิง: กฎกระทรวงผังเมืองรวมจังหวัดนนทบุรี พ.ศ. 2566 (กรมโยธาธิการและผังเมือง), รฟม., รฟท., กรมเจ้าท่า, ขสมก., กรมแผนที่ทหาร/สสน., กรมอุตุนิยมวิทยา, กรมควบคุมมลพิษ [เข้าถึงข้อมูลล่าสุด: 2 ธันวาคม 2569]; กรอบทฤษฎี: Cervero & Kockelman (1997), Ewing & Cervero (2010), ITDP TOD Standard v3.0, สนข., Lynch (1960), White (1983), Gehl (2010), Ching (2014)'}
           </div>
           <script>setTimeout(() => window.print(), 450);<\/script>
         </body>
@@ -2854,4 +2948,4 @@
     };
   </script>
 </body>
-</html>
+  </html>
